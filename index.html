@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Portal Era da IA — Notícias de tecnologia e inteligência artificial</title>
+<style>
+  :root{
+    --void:#050508;
+    --glow-1:#121521;
+    --glow-2:#090a10;
+    --foil:#1e232f;
+    --foil-2:#171b26;
+    --ink-purple:#1c0a34;
+    --ink-rust:#5c262a;
+    --ink-magenta:#941c52;
+    --stamp:#7cbc54;
+    --paper:#e9ebf4;
+    --muted:#9aa3ba;
+    --line:rgba(233,235,244,.14);
+    --panel:rgba(7,8,14,.92);
+    --panel-2:rgba(13,15,24,.94);
+    --magenta:#e0448f;
+    --violet:#8f7bff;
+    --amber:#f0a24a;
+    --cyan:#57c7e3;
+    --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;background:var(--void);color:var(--paper);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding-bottom:var(--bottom-pad);
+    -webkit-font-smoothing:antialiased;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:inherit}
+  ::selection{background:var(--ink-magenta);color:#fff}
+
+  /* ---------- fixed stage: glow / canvas / grain / vignette ---------- */
+  .stage-glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1100px 620px at 72% 18%, rgba(148,28,82,.28), transparent 62%),
+      radial-gradient(900px 560px at 18% 30%, rgba(28,10,52,.75), transparent 65%),
+      radial-gradient(ellipse at 50% 38%, var(--glow-1) 0%, var(--glow-2) 58%, var(--void) 100%);
+  }
+  #gl{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl.grabbing{cursor:grabbing}
+  .stage-grain{
+    position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.44;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .stage-vignette{
+    position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(0,0,0,.55) 100%);
+  }
+  #poster{
+    position:fixed;inset:0;z-index:1;display:none;
+    background:
+      radial-gradient(700px 380px at 70% 30%, rgba(224,68,143,.35), transparent 60%),
+      radial-gradient(600px 420px at 25% 55%, rgba(87,199,227,.22), transparent 60%),
+      linear-gradient(135deg,#232939,#141824 55%,#1c0a34);
+  }
+  #poster .poster-word{
+    position:absolute;inset:auto 0 62% 0;text-align:center;
+    font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:.35em;
+    font-size:clamp(18px,4vw,34px);color:rgba(233,235,244,.5);text-transform:uppercase;
+  }
+  body.no-webgl #poster{display:block}
+  body.no-webgl #gl{display:none}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:40;
+    background:rgba(5,5,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{max-width:1180px;margin:0 auto;padding:10px 18px 0}
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:10px}
+  .brand{text-decoration:none;line-height:1}
+  .brand .brand-top{
+    font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:.14em;
+    font-size:clamp(20px,3.4vw,30px);text-transform:uppercase;
+  }
+  .brand .brand-top em{font-style:normal;color:var(--stamp)}
+  .brand .brand-sub{display:block;margin-top:5px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .head-date{font-family:"Courier New",Courier,monospace;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.06em}
+  .head-date strong{display:block;color:var(--paper);font-size:13px}
+  nav.sections{border-top:1px solid var(--line)}
+  nav.sections ul{
+    list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  }
+  nav.sections ul::-webkit-scrollbar{display:none}
+  nav.sections a{
+    display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;
+    font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  nav.sections a:hover,nav.sections a:focus-visible{color:var(--paper);border-bottom-color:var(--magenta)}
+  nav.sections a.active{color:var(--paper);border-bottom-color:var(--stamp)}
+
+  .ticker{
+    position:relative;z-index:5;border-bottom:1px solid var(--line);
+    background:rgba(5,5,8,.82);overflow:hidden;display:flex;align-items:stretch;
+  }
+  .ticker-tag{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;
+    background:var(--ink-magenta);color:#fff;font-family:"Courier New",Courier,monospace;
+    font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .ticker-tag .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .ticker-track{display:flex;align-items:center;overflow:hidden;flex:1}
+  .ticker-move{display:flex;gap:0;white-space:nowrap;animation:tick 46s linear infinite;padding-left:0}
+  .ticker-move span{padding:8px 26px 8px 8px;font-size:13px;color:var(--muted)}
+  .ticker-move span b{color:var(--paper);font-weight:600}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- hero / featured ---------- */
+  .hero{
+    position:relative;z-index:3;min-height:min(88vh,760px);
+    display:flex;align-items:flex-end;
+    max-width:1180px;margin:0 auto;padding:28px 18px 44px;
+  }
+  .hero-card{max-width:680px;pointer-events:none}
+  .hero-card a,.hero-card button{pointer-events:auto}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"Courier New",Courier,monospace;font-size:12px;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);
+    border:1px solid rgba(124,188,84,.5);padding:7px 12px;border-radius:999px;
+    background:rgba(5,5,8,.55);
+  }
+  .hero h1{
+    margin:16px 0 14px;font-size:clamp(30px,5.6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.01em;
+    text-shadow:0 4px 34px rgba(0,0,0,.75);
+  }
+  .hero h1 .hl{color:var(--magenta)}
+  .hero p.lede{margin:0 0 20px;font-size:clamp(15px,2vw,18px);line-height:1.6;color:#cfd4e4;text-shadow:0 2px 18px rgba(0,0,0,.8);max-width:56ch}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-bottom:22px;font-family:"Courier New",Courier,monospace}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:10px;
+    background:var(--paper);color:#0a0b12;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;
+  }
+  .btn:hover{background:#fff}
+  .btn.ghost{background:rgba(5,5,8,.55);color:var(--paper);border:1px solid var(--line);margin-left:10px}
+  @media (max-width:760px){.head-date{display:none}.btn.ghost{margin-left:0;margin-top:10px}}
+
+  /* ---------- content ---------- */
+  .content{position:relative;z-index:4;background:var(--panel);border-top:1px solid var(--line)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  section.block{padding:44px 0 8px}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}
+  .block-head h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+  .block-head h2 .bar{color:var(--stamp)}
+  .block-head p{margin:0;color:var(--muted);font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit;width:100%;
+  }
+  .card:hover{border-color:rgba(233,235,244,.35)}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;flex:0 0 auto}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .thumb .cat{
+    position:absolute;left:12px;top:12px;z-index:2;
+    font-family:"Courier New",Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(5,5,8,.78);color:var(--paper);padding:6px 10px;border-radius:6px;border:1px solid var(--line);
+  }
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-body h3{margin:0;font-size:18px;line-height:1.32;font-weight:700}
+  .card-body p{margin:0;font-size:14px;line-height:1.55;color:var(--muted);flex:1}
+  .card-meta{display:flex;gap:12px;font-size:12px;color:var(--muted);font-family:"Courier New",Courier,monospace}
+  .card-meta .read{color:var(--stamp)}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .chip{
+    min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .chip:hover{color:var(--paper)}
+  .chip[aria-pressed="true"]{background:var(--paper);color:#0a0b12;border-color:var(--paper)}
+  .searchbox{margin-left:auto;flex:1 1 200px;max-width:320px}
+  .searchbox input{
+    width:100%;min-height:40px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(5,5,8,.6);color:var(--paper);padding:8px 16px;font-size:14px;font-family:inherit;
+  }
+  .searchbox input::placeholder{color:var(--muted)}
+  .empty{display:none;padding:34px 0 10px;color:var(--muted);font-size:15px}
+  .empty.show{display:block}
+
+  /* split: mais lidas + explicada */
+  .split{display:grid;grid-template-columns:1.2fr .8fr;gap:34px}
+  @media (max-width:860px){.split{grid-template-columns:1fr}}
+  ol.ranked{list-style:none;margin:0;padding:0;counter-reset:rk}
+  ol.ranked li{border-bottom:1px solid var(--line)}
+  ol.ranked button{
+    width:100%;display:flex;gap:16px;align-items:flex-start;background:none;border:0;color:inherit;
+    padding:16px 4px;cursor:pointer;text-align:left;font:inherit;
+  }
+  ol.ranked .num{
+    font-family:"Courier New",Courier,monospace;font-size:26px;font-weight:700;color:var(--ink-magenta);
+    -webkit-text-stroke:1px var(--magenta);color:transparent;line-height:1;min-width:38px;
+  }
+  ol.ranked h3{margin:0 0 4px;font-size:16px;line-height:1.35}
+  ol.ranked p{margin:0;font-size:13px;color:var(--muted)}
+  .explain{display:flex;flex-direction:column;gap:12px}
+  .explain article{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel-2)}
+  .explain h3{margin:0 0 8px;font-size:16px}
+  .explain h3 span{font-family:"Courier New",Courier,monospace;color:var(--stamp);font-size:12px;letter-spacing:.16em;display:block;margin-bottom:6px;text-transform:uppercase}
+  .explain p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+
+  .newsletter{
+    margin:48px 0 0;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(120deg,var(--ink-purple),var(--foil-2) 60%,var(--ink-rust));
+    padding:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  }
+  .newsletter h2{margin:0 0 8px;font-size:24px}
+  .newsletter p{margin:0;color:#c9cede;font-size:15px;max-width:52ch;line-height:1.55}
+  .newsletter .btn{background:var(--stamp);color:#08130a}
+  footer.site-foot{position:relative;z-index:4;background:#030304;border-top:1px solid var(--line);margin-top:56px}
+  .foot-inner{max-width:1180px;margin:0 auto;padding:30px 18px 10px;display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between}
+  .foot-inner p{margin:0;font-size:13px;color:var(--muted);line-height:1.7;max-width:60ch}
+  .foot-inner .mono{font-family:"Courier New",Courier,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--paper)}
+  .foot-nav-wrap{max-width:1180px;margin:0 auto;padding:0 18px calc(28px + var(--bottom-pad))}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+  .foot-nav span.label{font-family:"Courier New",Courier,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .foot-nav button{
+    background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:999px;
+    padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;min-height:40px;
+  }
+  .foot-nav button:hover,.foot-nav button:focus-visible{border-color:var(--stamp);color:#fff;background:rgba(124,188,84,.12)}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;margin-top:18px;font-size:12px;color:var(--muted)}
+  .foot-bottom a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- institutional pages ---------- */
+  .page-overlay{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(2,2,4,.78);backdrop-filter:blur(6px)}
+  .page-overlay.open{display:flex}
+  .page-panel{background:#0b0d16;color:var(--paper);width:min(820px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;border:1px solid var(--line);padding:28px 28px calc(32px + var(--bottom-pad))}
+  @media (min-width:700px){.page-overlay{align-items:center;padding:20px}.page-panel{border-radius:18px}}
+  .page-panel .page-kicker{font-family:"Courier New",Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--stamp)}
+  .page-panel h2{margin:12px 0 8px;font-size:clamp(26px,4vw,36px);line-height:1.12}
+  .page-panel .page-updated{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .page-panel h3{margin:26px 0 8px;font-size:18px;line-height:1.35}
+  .page-panel p,.page-panel li{font-size:15.5px;line-height:1.75;color:#d6dae8}
+  .page-panel p{margin:0 0 14px}
+  .page-panel ul{margin:0 0 16px;padding-left:20px}
+  .page-panel li{margin-bottom:7px}
+  .page-panel a{color:#8fd07a;text-decoration:underline;text-underline-offset:3px}
+  .page-close{float:right;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--paper);font-size:22px;cursor:pointer;line-height:1}
+  .contact-box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel-2);margin:18px 0}
+  .contact-form{display:grid;gap:12px;margin-top:16px}
+  .contact-form label{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--paper);display:grid;gap:6px}
+  .contact-form input,.contact-form textarea,.contact-form select{
+    width:100%;border:1px solid var(--line);border-radius:10px;background:rgba(5,5,8,.65);color:var(--paper);
+    padding:11px 13px;font-size:15px;font-family:inherit;min-height:44px;
+  }
+  .contact-form textarea{min-height:120px;resize:vertical}
+  .contact-form .btn{justify-content:center;background:var(--stamp);color:#08130a;border:0}
+  .form-note{font-size:13px !important;color:var(--muted) !important}
+
+  /* ---------- article reader ---------- */
+  .reader{
+    position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(2,2,4,.72);backdrop-filter:blur(6px);
+  }
+  .reader.open{display:flex}
+  .reader-panel{
+    background:#0b0d16;color:var(--paper);width:min(760px,100%);max-height:88vh;overflow:auto;
+    border-radius:18px 18px 0 0;border:1px solid var(--line);padding:26px 26px calc(30px + var(--bottom-pad));
+  }
+  @media (min-width:700px){.reader{align-items:center}.reader-panel{border-radius:18px}}
+  .reader-panel .cat{font-family:"Courier New",Courier,monospace;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp)}
+  .reader-panel h2{margin:12px 0 10px;font-size:clamp(24px,4vw,34px);line-height:1.15}
+  .reader-panel .rmeta{font-family:"Courier New",Courier,monospace;font-size:12px;color:var(--muted);margin-bottom:18px}
+  .reader-panel .rbody p{font-size:16px;line-height:1.75;color:#d6dae8;margin:0 0 16px}
+  .reader-close{
+    float:right;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);
+    background:transparent;color:var(--paper);font-size:20px;cursor:pointer;line-height:1;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-move{animation:none}
+    .ticker-tag .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-glow" aria-hidden="true"></div>
+<div id="poster" aria-hidden="true"><div class="poster-word">Inteligência Artificial</div></div>
+<canvas id="gl" aria-label="Tecido holográfico interativo — arraste para puxar, toque duas vezes para restaurar"></canvas>
+<div class="stage-grain" aria-hidden="true"></div>
+<div class="stage-vignette" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="head-inner">
+    <div class="masthead">
+      <a class="brand" href="#inicio">
+        <span class="brand-top">Portal Era da <em>IA</em></span>
+        <span class="brand-sub">Inteligência artificial · Ciência · Futuro</span>
+      </a>
+      <div class="head-date"><strong>terça-feira, 8 de dezembro de 2026</strong>Edição da noite · São Paulo</div>
+    </div>
+    <nav class="sections" aria-label="Seções">
+      <ul>
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#noticias" data-nav="IA">Inteligência Artificial</a></li>
+        <li><a href="#noticias" data-nav="Ciência">Ciência</a></li>
+        <li><a href="#noticias" data-nav="Gadgets">Gadgets</a></li>
+        <li><a href="#noticias" data-nav="Software">Software</a></li>
+        <li><a href="#noticias" data-nav="Mercado">Mercado</a></li>
+        <li><a href="#explicada">IA Explicada</a></li>
+        <li><a href="#maislidas">Mais Lidas</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Últimas chamadas">
+  <div class="ticker-tag"><span class="dot"></span>Agora</div>
+  <div class="ticker-track"><div class="ticker-move" id="tickerMove">
+    <span><b>Agentes de IA</b> já reservam, comparam e executam tarefas em sequência</span>
+    <span><b>Chips dedicados</b> levam modelos grandes para dentro do notebook</span>
+    <span><b>Brasil</b> avança na discussão de regras para sistemas de alto risco</span>
+    <span><b>Saúde</b> triagem com IA reduz fila de exames em hospitais piloto</span>
+    <span><b>Vídeo generativo</b> chega às redações com selo de conteúdo sintético</span>
+  </div></div>
+</div>
+
+<!-- HERO / DESTAQUE PRINCIPAL -->
+<section class="hero" id="inicio">
+  <div class="hero-card">
+    <span class="kicker">Destaque · Inteligência Artificial</span>
+    <h1>Agentes de IA saem do chat e começam a <span class="hl">trabalhar de verdade</span></h1>
+    <p class="lede">A nova geração de assistentes não só responde perguntas: ela planeja etapas, usa ferramentas, confere o próprio resultado e entrega a tarefa pronta. Testamos o que já funciona — e onde a supervisão humana continua indispensável.</p>
+    <div class="hero-meta"><span>Por Redação Portal Era da IA</span><span>8 dez 2026 · 19h40</span><span>Leitura de 8 min</span></div>
+    <button class="btn" data-open="agentes">Ler a matéria →</button>
+    <a class="btn ghost" href="#noticias">Ver todas as notícias</a>
+  </div>
+</section>
+
+<div class="content">
+  <div class="wrap">
+
+    <section class="block" aria-labelledby="h-destaques">
+      <div class="block-head">
+        <h2 id="h-destaques"><span class="bar">/</span> Destaques do dia</h2>
+        <p>Selecionadas pela redação</p>
+      </div>
+      <div class="grid" id="gridDestaques"></div>
+    </section>
+
+    <section class="block" id="noticias" aria-labelledby="h-noticias">
+      <div class="block-head">
+        <h2 id="h-noticias"><span class="bar">/</span> Últimas notícias</h2>
+        <p>Filtre por editoria ou busque um tema</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por editoria">
+        <button class="chip" data-filter="Todas" aria-pressed="true">Todas</button>
+        <button class="chip" data-filter="IA" aria-pressed="false">IA</button>
+        <button class="chip" data-filter="Ciência" aria-pressed="false">Ciência</button>
+        <button class="chip" data-filter="Gadgets" aria-pressed="false">Gadgets</button>
+        <button class="chip" data-filter="Software" aria-pressed="false">Software</button>
+        <button class="chip" data-filter="Mercado" aria-pressed="false">Mercado</button>
+        <div class="searchbox"><input id="busca" type="search" placeholder="Buscar notícia… ex.: chips, saúde, robôs" aria-label="Buscar notícia" /></div>
+      </div>
+      <div class="grid" id="gridNoticias"></div>
+      <p class="empty" id="vazio">Nenhuma notícia encontrada para esse filtro. Tente outra editoria ou limpe a busca.</p>
+    </section>
+
+    <section class="block">
+      <div class="split">
+        <div id="maislidas">
+          <div class="block-head"><h2><span class="bar">/</span> Mais lidas</h2></div>
+          <ol class="ranked" id="ranked"></ol>
+        </div>
+        <div id="explicada">
+          <div class="block-head"><h2><span class="bar">/</span> IA explicada</h2></div>
+          <div class="explain">
+            <article>
+              <h3><span>Conceito 01</span>O que é um agente de IA?</h3>
+              <p>É um sistema que recebe um objetivo, quebra a tarefa em etapas, escolhe ferramentas — navegador, planilha, agenda — e executa cada passo conferindo o resultado antes de seguir. Diferente do chatbot, que só responde, o agente age dentro de limites definidos por você.</p>
+            </article>
+            <article>
+              <h3><span>Conceito 02</span>Por que “multimodal” importa</h3>
+              <p>Modelos multimodais entendem texto, imagem, áudio e vídeo ao mesmo tempo. Na prática: você fotografa uma geladeira e recebe a lista de compras, ou grava uma reunião e ganha a ata com os trechos marcados no vídeo.</p>
+            </article>
+            <article>
+              <h3><span>Conceito 03</span>IA no aparelho, não na nuvem</h3>
+              <p>Rodar o modelo no próprio celular ou notebook reduz latência, funciona sem internet e mantém dados pessoais fora de servidores. O custo é um modelo menor — a arte está em saber quando o aparelho resolve e quando vale chamar a nuvem.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="newsletter">
+      <div>
+        <h2>Resumo de IA, toda manhã às 7h</h2>
+        <p>As cinco notícias que importam, explicadas em linguagem direta, sem hype. Escreva para a redação e receba a edição de amanhã.</p>
+      </div>
+      <a class="btn" href="mailto:redacao@portaleradaia.com?subject=Quero%20receber%20o%20resumo%20de%20IA">Pedir o resumo por e-mail</a>
+    </div>
+
+  </div>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div>
+        <p class="mono">Portal Era da IA · portaleradaia.com</p>
+        <p>Portal independente de tecnologia e inteligência artificial. Manchetes, resumos e explicações originais da redação, escritos para quem quer entender o que a IA muda na prática — no trabalho, na saúde, na ciência e no bolso.</p>
+      </div>
+      <p>Edição de 8 de dezembro de 2026<br>São Paulo · Brasil</p>
+    </div>
+    <div class="foot-nav-wrap">
+      <nav class="foot-nav" aria-label="Páginas institucionais">
+        <span class="label">Institucional</span>
+        <button type="button" data-page="sobre">Sobre Nós</button>
+        <button type="button" data-page="privacidade">Política de Privacidade</button>
+        <button type="button" data-page="termos">Termos de Uso</button>
+        <button type="button" data-page="contato">Contato</button>
+      </nav>
+      <div class="foot-bottom">
+        <span>© 2026 Portal Era da IA — portaleradaia.com · Todos os direitos reservados.</span>
+        <span>Redação: <a href="mailto:redacao@portaleradaia.com">redacao@portaleradaia.com</a> · Contato: <a href="mailto:contato@portaleradaia.com">contato@portaleradaia.com</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ARTICLE READER -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-panel">
+    <button class="reader-close" id="readerClose" aria-label="Fechar matéria">×</button>
+    <span class="cat" id="readerCat"></span>
+    <h2 id="readerTitle"></h2>
+    <div class="rmeta" id="readerMeta"></div>
+    <div class="rbody" id="readerBody"></div>
+  </div>
+</div>
+
+<!-- INSTITUTIONAL PAGES -->
+<div class="page-overlay" id="pageOverlay" role="dialog" aria-modal="true" aria-labelledby="pageTitle">
+  <div class="page-panel">
+    <button class="page-close" id="pageClose" aria-label="Fechar página">×</button>
+    <span class="page-kicker" id="pageKicker">Portal Era da IA · Institucional</span>
+    <h2 id="pageTitle"></h2>
+    <p class="page-updated" id="pageUpdated"></p>
+    <div id="pageBody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+/* ================= NEWS DATA (original editorial content) ================= */
+var THUMBS = {
+  magenta:{a:'#2a0f2e',b:'#941c52',c:'#e0448f'},
+  violet:{a:'#120826',b:'#1c0a34',c:'#8f7bff'},
+  rust:{a:'#20090c',b:'#5c262a',c:'#f0a24a'},
+  teal:{a:'#06222b',b:'#0e4a5a',c:'#57c7e3'},
+  green:{a:'#0c1f0a',b:'#2c5c26',c:'#7cbc54'},
+  slate:{a:'#10141f',b:'#1e232f',c:'#9aa3ba'}
+};
+function thumbSVG(t, glyph){
+  var p = THUMBS[t] || THUMBS.slate;
+  return '<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<defs><linearGradient id="g'+t+glyph+'" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="'+p.a+'"/><stop offset=".55" stop-color="'+p.b+'"/><stop offset="1" stop-color="'+p.a+'"/></linearGradient></defs>'
+    + '<rect width="400" height="225" fill="url(#g'+t+glyph+')"/>'
+    + '<g stroke="'+p.c+'" stroke-opacity=".35" fill="none">'
+    + '<circle cx="322" cy="52" r="34"/><circle cx="322" cy="52" r="58"/>'
+    + '<path d="M0 178 H150 L182 146 H400"/><path d="M0 198 H120 L150 168"/>'
+    + '<circle cx="150" cy="178" r="4" fill="'+p.c+'" stroke="none"/>'
+    + '<circle cx="182" cy="146" r="4" fill="'+p.c+'" stroke="none"/></g>'
+    + '<text x="26" y="118" font-family="Courier New, monospace" font-weight="700" font-size="54" fill="'+p.c+'" fill-opacity=".92">'+glyph+'</text>'
+    + '</svg>';
+}
+
+var ARTICLES = [
+  { id:'agentes', cat:'IA', tone:'magenta', glyph:'AG', featured:true,
+    title:'Agentes de IA saem do chat e começam a trabalhar de verdade',
+    sum:'Assistentes que planejam, executam e conferem tarefas inteiras mudam a rotina de escritórios — e criam uma nova pergunta: quem revisa o trabalho da máquina?',
+    date:'8 dez 2026 · 19h40', mins:8,
+    body:[
+      'A diferença é fácil de perceber no primeiro teste. Em vez de pedir um texto e receber um texto, você descreve um objetivo — “organize a viagem da equipe para a conferência, dentro deste orçamento” — e o sistema devolve o trabalho em etapas: pesquisou voos, comparou horários, montou a planilha de custos e sinalizou o único ponto que exigia decisão humana.',
+      'Esses agentes combinam um modelo de linguagem com ferramentas externas e um laço de verificação: cada ação gera um resultado que o próprio sistema confere antes de avançar. É esse laço, mais do que o tamanho do modelo, que separa a demonstração impressionante da ferramenta confiável.',
+      'O limite continua sendo a responsabilidade. Empresas que adotaram agentes em escala relatam o mesmo padrão: tarefas repetitivas e bem definidas fluem; decisões com contexto político, jurídico ou emocional seguem exigindo gente. A supervisão não desapareceu — ela subiu de nível.'
+    ]},
+  { id:'chips', cat:'Gadgets', tone:'teal', glyph:'NP', featured:true,
+    title:'Chips de IA no notebook: o que muda quando o modelo roda na sua mesa',
+    sum:'Processadores com unidades neurais potentes permitem transcrever, traduzir e gerar imagens sem enviar nada para a nuvem. Testamos ganhos reais de velocidade e bateria.',
+    date:'8 dez 2026 · 17h15', mins:6,
+    body:[
+      'A unidade de processamento neural deixou de ser um item de ficha técnica para virar o centro da experiência: legendas ao vivo, tradução de chamadas e edição de fotos acontecem no aparelho, em silêncio e sem depender da conexão.',
+      'Nos testes, tarefas de transcrição que levavam minutos em modelos antigos de notebook agora terminam em segundos, com consumo de bateria visivelmente menor. O ganho não é só velocidade: dados sensíveis — uma reunião, um prontuário, um contrato — não precisam sair da máquina.',
+      'A fronteira atual é o tamanho do modelo. Assistentes locais ainda ficam atrás das versões de nuvem em raciocínio longo, e os fabricantes apostam num modelo híbrido: o aparelho resolve o urgente e chama a nuvem só quando vale a pena.'
+    ]},
+  { id:'saude', cat:'Ciência', tone:'green', glyph:'+IA', featured:true,
+    title:'IA na triagem hospitalar reduz tempo de espera em projeto piloto',
+    sum:'Hospitais que testam sistemas de apoio à triagem relatam filas menores e priorização mais consistente — com a decisão final sempre nas mãos da equipe médica.',
+    date:'8 dez 2026 · 15h02', mins:5,
+    body:[
+      'O sistema analisa sintomas relatados, histórico e sinais vitais para sugerir uma ordem de atendimento. A palavra-chave é “sugerir”: quem decide é o profissional de plantão, que pode aceitar, ajustar ou ignorar a recomendação.',
+      'Nos hospitais do piloto, o tempo médio até a primeira avaliação caiu e os casos urgentes passaram a ser identificados mais cedo. Os pesquisadores fazem questão de um alerta: o desempenho varia com a qualidade dos dados de cada unidade, e auditorias periódicas são parte do protocolo, não um extra.',
+      'O próximo passo do estudo é medir o efeito em hospitais menores, com equipes reduzidas e conectividade limitada — exatamente onde uma ferramenta de apoio pode fazer mais diferença, e onde os riscos de uso acrítico também são maiores.'
+    ]},
+  { id:'regulacao', cat:'Mercado', tone:'violet', glyph:'§IA',
+    title:'Regulação de IA avança: o que muda para empresas e usuários no Brasil',
+    sum:'Propostas em debate classificam sistemas por nível de risco e exigem transparência onde a IA decide sobre crédito, emprego e serviços essenciais.',
+    date:'8 dez 2026 · 13h48', mins:7,
+    body:[
+      'A lógica das propostas em discussão é a do risco: quanto maior o impacto potencial de um sistema — negar um crédito, filtrar currículos, priorizar atendimentos — maiores as exigências de registro, auditoria e explicação das decisões.',
+      'Para o usuário, a mudança mais visível deve ser o direito de saber quando está interagindo com uma IA e de contestar decisões automatizadas que o afetem. Para as empresas, o custo de conformidade sobe, mas regras claras também reduzem a insegurança jurídica de quem desenvolve produtos sérios.',
+      'Especialistas ouvidos pela redação concordam num ponto: regular o uso, e não a tecnologia em abstrato, é o caminho que tem funcionado em outros países. A disputa agora é sobre prazos e sobre quem fiscaliza.'
+    ]},
+  { id:'video', cat:'Software', tone:'magenta', glyph:'▶IA',
+    title:'Vídeo generativo ganha selo de origem e entra nas redações',
+    sum:'Ferramentas de vídeo por IA passam a embutir marcas de conteúdo sintético, e veículos adotam regras próprias para usar o recurso sem enganar o público.',
+    date:'8 dez 2026 · 12h20', mins:5,
+    body:[
+      'Gerar um vídeo a partir de uma frase ficou rápido o bastante para entrar no fluxo de produção — e perigoso o bastante para exigir regras. A resposta das plataformas tem sido técnica: credenciais de conteúdo embutidas no arquivo, que registram se houve geração ou edição por IA.',
+      'Redações que já usam a tecnologia a reservam para visualizações e reconstruções sinalizadas, nunca para simular registros de fatos. O selo visível ao espectador virou parte do padrão editorial, não um detalhe escondido nos metadados.',
+      'O desafio aberto é a verificação: selos podem ser removidos e nem todo conteúdo antigo os possui. Ferramentas de detecção ajudam, mas a checagem jornalística tradicional — fonte, contexto, corroboração — continua sendo a última linha de defesa.'
+    ]},
+  { id:'educacao', cat:'IA', tone:'rust', glyph:'ED',
+    title:'Tutores de IA na escola: personalização com supervisão do professor',
+    sum:'Programas que adaptam exercícios ao ritmo de cada aluno mostram ganhos em matemática e leitura, desde que o professor comande a estratégia.',
+    date:'8 dez 2026 · 11h05', mins:6,
+    body:[
+      'O tutor digital observa onde cada aluno trava — uma fração aqui, uma interpretação de texto ali — e monta a próxima rodada de exercícios sob medida. O professor recebe um painel com o mapa da turma e decide onde intervir pessoalmente.',
+      'Avaliações independentes mostram avanço consistente quando a ferramenta é usada como apoio ao plano do docente. Quando vira substituto da aula, o efeito some: sem mediação, os alunos tendem a pedir a resposta em vez de construir o caminho.',
+      'A lição que se repete nas escolas do programa é simples: a IA personaliza a prática; quem ensina continua sendo o professor.'
+    ]},
+  { id:'robos', cat:'Ciência', tone:'slate', glyph:'RB',
+    title:'Robôs humanoides entram em fase de testes em centros de logística',
+    sum:'Máquinas bípedes começam a operar turnos supervisionados em galpões, em tarefas de movimentação repetitiva. O ritmo ainda é o de um piloto, não de uma revolução.',
+    date:'8 dez 2026 · 09h37', mins:6,
+    body:[
+      'Nos galpões do piloto, os robôs carregam caixas entre estações em corredores delimitados, com operadores humanos acompanhando cada turno. A velocidade impressiona menos que a constância: sem pausas, sem variação de ritmo — e sem improviso quando algo sai do roteiro.',
+      'É justamente o improviso que limita a expansão. Uma caixa fora do padrão ou um palete mal posicionado ainda pedem intervenção humana. Os engenheiros tratam cada exceção registrada como material de treinamento para a próxima versão.',
+      'Economistas do setor estimam adoção gradual, começando pelas tarefas mais repetitivas e fisicamente desgastantes. O debate sobre empregos acompanha o piloto: as empresas falam em realocação para funções de supervisão, e os sindicatos pedem planos formais de transição.'
+    ]},
+  { id:'trabalho', cat:'Mercado', tone:'rust', glyph:'TR',
+    title:'Pesquisa: IA muda tarefas, não profissões inteiras, na maioria dos setores',
+    sum:'Levantamento com empresas de vários portes mostra automação concentrada em tarefas específicas — e uma corrida por capacitação dentro das equipes.',
+    date:'7 dez 2026 · 18h54', mins:5,
+    body:[
+      'A fotografia que emerge do levantamento é menos dramática que as manchetes: na maioria dos setores, a IA assumiu fatias de tarefas — rascunhos, triagens, consolidações — enquanto as profissões se reorganizaram em torno do que sobrou de mais humano.',
+      'O efeito colateral mais citado é a capacitação. Empresas relatam investir em treinamento não para “substituir” funções, mas porque o trabalho de revisar, contextualizar e decidir sobre o que a IA produz exige repertório maior, não menor.',
+      'Os setores com adoção mais rápida compartilham um traço: processos bem documentados. Onde o conhecimento é tácito e informal, a automação tropeça — e o primeiro projeto de IA vira, na prática, um projeto de organização da casa.'
+    ]},
+  { id:'modelos', cat:'IA', tone:'violet', glyph:'MM',
+    title:'Modelos abertos encurtam distância para os sistemas proprietários',
+    sum:'Versões abertas de modelos de linguagem atingem desempenho próximo ao dos líderes em tarefas práticas, e mudam a conta de quem constrói produtos com IA.',
+    date:'7 dez 2026 · 16h11', mins:6,
+    body:[
+      'A nova leva de modelos abertos roda em infraestrutura própria, pode ser ajustada com dados do negócio e elimina a dependência de um único fornecedor. Em tarefas práticas — atendimento, classificação, resumo — a diferença para os sistemas proprietários ficou pequena o bastante para mudar decisões de compra.',
+      'O custo dessa liberdade é operacional: quem hospeda o próprio modelo herda a conta de servidores, segurança e atualização. Para muitas empresas, o meio-termo tem sido usar modelos abertos nas tarefas internas e serviços gerenciados no que é voltado ao público.',
+      'Pesquisadores destacam outro efeito: a abertura acelera a ciência. Com pesos e receitas públicos, universidades conseguem estudar vieses e limites que, nos sistemas fechados, só podem ser inferidos de fora.'
+    ]},
+  { id:'busca', cat:'Software', tone:'teal', glyph:'Q?',
+    title:'Busca com respostas diretas muda o jeito de navegar na web',
+    sum:'Mecanismos que respondem em vez de listar links ganham espaço — e sites de conteúdo buscam novas formas de serem citados como fonte.',
+    date:'7 dez 2026 · 14h29', mins:4,
+    body:[
+      'Em vez de dez links azuis, o usuário recebe um parágrafo com a resposta e as fontes ao lado. Para quem busca, é mais rápido. Para quem publica, é uma mudança de regime: ser a fonte citada passou a valer mais que estar na primeira posição.',
+      'Veículos e empresas respondem com conteúdo mais direto, dados próprios e autoria clara — os sinais que os sistemas de resposta usam para decidir em quem confiar.',
+      'A discussão sobre remuneração de quem produz o conteúdo-fonte segue aberta, com acordos de licenciamento surgindo caso a caso. O consenso, por ora, é que a web da resposta direta ainda está escrevendo suas regras.'
+    ]},
+  { id:'energia', cat:'Ciência', tone:'green', glyph:'EN',
+    title:'Data centers de IA viram pauta de energia — e de eficiência',
+    sum:'A corrida por capacidade de computação pressiona redes elétricas e acelera a busca por modelos que fazem mais com menos energia.',
+    date:'7 dez 2026 · 10h16', mins:5,
+    body:[
+      'Treinar e operar modelos grandes consome energia em escala industrial, e os novos data centers passaram a disputar espaço no planejamento elétrico das regiões onde se instalam. A pergunta “de onde vem essa energia?” entrou de vez na pauta da tecnologia.',
+      'A resposta da indústria tem duas frentes: infraestrutura — contratos de energia renovável e reaproveitamento de calor — e eficiência, com modelos menores e especializados que entregam a mesma tarefa gastando uma fração dos recursos.',
+      'Para especialistas em sistemas, a métrica que importa está mudando: não é só quanta inteligência por parâmetro, mas quanta inteligência por watt.'
+    ]},
+  { id:'voz', cat:'Gadgets', tone:'slate', glyph:'VZ',
+    title:'Tradução de voz em tempo real chega aos fones de ouvido',
+    sum:'Conversas em idiomas diferentes ganham tradução quase simultânea nos fones, com vozes que preservam o tom de quem fala. Testamos em situações reais de viagem.',
+    date:'6 dez 2026 · 19h03', mins:5,
+    body:[
+      'A cena parece simples: duas pessoas conversando, cada uma ouvindo a outra no próprio idioma, com atraso de pouco mais de um segundo. Por baixo, o sistema encadeia reconhecimento de fala, tradução e síntese de voz — três tarefas em que erros se multiplicariam, mas que hoje se sustentam em conversa real.',
+      'Nos testes de viagem, o recurso brilhou em situações práticas — pedir informações, negociar horários, resolver um problema no hotel — e tropeçou em ambientes muito ruidosos e em falas sobrepostas.',
+      'A privacidade merece nota: o processamento pode ocorrer no aparelho pareado, e os fabricantes recomendam avisar o interlocutor de que a conversa está sendo traduzida por IA. Tecnologia nova, etiqueta em construção.'
+    ]}
+];
+
+var byId = {};
+ARTICLES.forEach(function(a){ byId[a.id]=a; });
+
+function cardHTML(a){
+  return '<button class="card" data-open="'+a.id+'" aria-label="Ler: '+a.title+'">'
+    + '<span class="thumb">'+thumbSVG(a.tone, a.glyph)+'<span class="cat">'+a.cat+'</span></span>'
+    + '<span class="card-body"><h3>'+a.title+'</h3><p>'+a.sum+'</p>'
+    + '<span class="card-meta"><span>'+a.date+'</span><span class="read">'+a.mins+' min de leitura</span></span></span></button>';
+}
+document.getElementById('gridDestaques').innerHTML =
+  ARTICLES.filter(function(a){return a.featured;}).map(cardHTML).join('');
+
+var grid = document.getElementById('gridNoticias');
+var vazio = document.getElementById('vazio');
+var currentFilter = 'Todas';
+function renderGrid(){
+  var q = (document.getElementById('busca').value||'').toLowerCase().trim();
+  var list = ARTICLES.filter(function(a){
+    var okCat = currentFilter==='Todas' || a.cat===currentFilter;
+    var okQ = !q || (a.title+' '+a.sum+' '+a.cat).toLowerCase().indexOf(q)>-1;
+    return okCat && okQ;
+  });
+  grid.innerHTML = list.map(cardHTML).join('');
+  vazio.classList.toggle('show', list.length===0);
+}
+renderGrid();
+
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.addEventListener('click', function(){
+    currentFilter = ch.getAttribute('data-filter');
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===ch ? 'true':'false'); });
+    renderGrid();
+  });
+});
+document.getElementById('busca').addEventListener('input', renderGrid);
+document.querySelectorAll('[data-nav]').forEach(function(link){
+  link.addEventListener('click', function(){
+    var cat = link.getAttribute('data-nav');
+    currentFilter = cat;
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter')===cat ? 'true':'false'); });
+    renderGrid();
+  });
+});
+
+var rankedIds = ['agentes','regulacao','chips','video','modelos'];
+document.getElementById('ranked').innerHTML = rankedIds.map(function(id,i){
+  var a = byId[id];
+  return '<li><button data-open="'+id+'"><span class="num">0'+(i+1)+'</span><span><h3>'+a.title+'</h3><p>'+a.cat+' · '+a.mins+' min de leitura</p></span></button></li>';
+}).join('');
+
+/* duplicate ticker content for a seamless loop */
+var ticker = document.getElementById('tickerMove');
+ticker.innerHTML += ticker.innerHTML;
+
+/* ================= ARTICLE READER ================= */
+var reader = document.getElementById('reader');
+var lastFocus = null;
+function openArticle(id){
+  var a = byId[id]; if(!a) return;
+  lastFocus = document.activeElement;
+  document.getElementById('readerCat').textContent = a.cat + ' · Inteligência Artificial e tecnologia';
+  document.getElementById('readerTitle').textContent = a.title;
+  document.getElementById('readerMeta').textContent = 'Por Redação Portal Era da IA · ' + a.date + ' · ' + a.mins + ' min de leitura';
+  document.getElementById('readerBody').innerHTML =
+    '<p><strong>'+a.sum+'</strong></p>' + a.body.map(function(p){return '<p>'+p+'</p>';}).join('');
+  reader.classList.add('open');
+  document.getElementById('readerClose').focus();
+}
+function closeArticle(){
+  reader.classList.remove('open');
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-open]') : null;
+  if(t) openArticle(t.getAttribute('data-open'));
+});
+document.getElementById('readerClose').addEventListener('click', closeArticle);
+reader.addEventListener('click', function(e){ if(e.target===reader) closeArticle(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeArticle(); });
+
+/* ================= INSTITUTIONAL PAGES ================= */
+var PAGES = {
+  sobre: {
+    title: 'Sobre Nós',
+    updated: 'Portal Era da IA · portaleradaia.com · Atualizado em dezembro de 2026',
+    body: ''
+      + '<p><strong>O Portal Era da IA (portaleradaia.com) é um portal brasileiro independente de notícias e explicações sobre tecnologia e inteligência artificial.</strong> Nascemos com uma convicção simples: a IA deixou de ser assunto de laboratório e passou a decidir como trabalhamos, estudamos, cuidamos da saúde e consumimos informação — e isso precisa ser contado em linguagem clara, sem hype e sem medo.</p>'
+      + '<h3>Nossa missão</h3>'
+      + '<p>Traduzir a tecnologia que está mudando o mundo para o leitor brasileiro. Publicamos manchetes, análises e guias práticos que respondem a três perguntas: o que aconteceu, por que isso importa e o que muda na sua vida. Quando um termo técnico é inevitável, nós o explicamos. Quando uma promessa é exagerada, nós dizemos.</p>'
+      + '<h3>O que cobrimos</h3>'
+      + '<ul><li><strong>Inteligência Artificial:</strong> modelos, agentes, produtos e os impactos reais no trabalho e na educação;</li><li><strong>Ciência:</strong> pesquisas, saúde, energia e robótica com base em estudos e especialistas;</li><li><strong>Gadgets e Software:</strong> lançamentos, testes e o que de fato muda na experiência de uso;</li><li><strong>Mercado e Regulação:</strong> negócios, políticas públicas e as regras que estão sendo escritas para a IA no Brasil e no mundo.</li></ul>'
+      + '<h3>Como trabalhamos</h3>'
+      + '<p>Nossa redação produz conteúdo original, com apuração, contextualização e revisão editorial. Diferenciamos notícia, análise e opinião, corrigimos erros de forma transparente e identificamos conteúdos produzidos ou apoiados por ferramentas de IA quando isso for relevante para o leitor. Não publicamos releases na íntegra como se fossem reportagem e não vendemos espaço editorial.</p>'
+      + '<h3>Independência e sustentabilidade</h3>'
+      + '<p>O Portal Era da IA é mantido por publicidade — incluindo anúncios do Google AdSense — e por projetos editoriais. A publicidade é sempre identificada e não influencia a escolha das pautas nem o conteúdo das matérias. É assim que mantemos o acesso gratuito para todos os leitores.</p>'
+      + '<h3>Fale com a redação</h3>'
+      + '<p>Sugestões de pauta, correções e parcerias são bem-vindas. Escreva para <a href="mailto:redacao@portaleradaia.com">redacao@portaleradaia.com</a> ou use a página de Contato. Respondemos em dias úteis e lemos todas as mensagens.</p>'
+      + '<p><em>Portal Era da IA — entender a IA é entender o presente.</em></p>'
+  },
+  privacidade: {
+    title: 'Política de Privacidade',
+    updated: 'Última atualização: 8 de dezembro de 2026 · Aplica-se ao site portaleradaia.com',
+    body: ''
+      + '<p>Esta Política de Privacidade explica como o <strong>Portal Era da IA (portaleradaia.com)</strong> trata informações de quem visita o site, em conformidade com a Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018). Ao navegar pelo portal, você concorda com as práticas descritas aqui.</p>'
+      + '<h3>1. Quais dados coletamos</h3>'
+      + '<p>O portal pode ser lido sem cadastro. Coletamos apenas:</p>'
+      + '<ul><li><strong>Dados de navegação:</strong> páginas visitadas, tempo de leitura, tipo de dispositivo, navegador e endereço IP anonimizado, por meio de cookies e ferramentas de medição de audiência;</li><li><strong>Dados que você nos envia:</strong> nome, e-mail e mensagem quando você usa o formulário de contato ou escreve para a redação;</li><li><strong>Preferências:</strong> configurações como filtros de editoria usados durante a sua visita.</li></ul>'
+      + '<p>Não pedimos dados sensíveis, dados bancários ou senhas, e não vendemos dados pessoais.</p>'
+      + '<h3>2. Como usamos os dados</h3>'
+      + '<ul><li>Operar, manter e melhorar o site e seus conteúdos;</li><li>Entender quais temas interessam aos leitores e orientar nossa pauta;</li><li>Responder a mensagens, sugestões e pedidos enviados por você;</li><li>Exibir publicidade e medir seu desempenho, conforme a seção 4;</li><li>Cumprir obrigações legais e proteger o portal contra uso indevido.</li></ul>'
+      + '<h3>3. Cookies</h3>'
+      + '<p>Cookies são pequenos arquivos gravados no seu navegador. Usamos cookies para lembrar preferências, medir audiência e viabilizar a exibição de anúncios. Você pode bloquear ou apagar cookies nas configurações do seu navegador a qualquer momento; ao fazer isso, algumas funcionalidades podem deixar de funcionar plenamente, mas a leitura das notícias continua disponível.</p>'
+      + '<h3>4. Publicidade — Google AdSense e cookies de terceiros</h3>'
+      + '<p>Este site exibe anúncios fornecidos pelo <strong>Google AdSense</strong> e pode exibir anúncios de outras redes parceiras. Sobre essa publicidade, informamos o aviso padrão exigido pelo Google:</p>'
+      + '<ul><li>Fornecedores terceirizados, incluindo o Google, usam cookies para exibir anúncios com base nas visitas anteriores do usuário a este site ou a outros sites na internet;</li><li>O uso de cookies de publicidade pelo Google (incluindo o cookie DART) permite que o Google e seus parceiros exibam anúncios personalizados com base nas visitas do usuário a este e/ou a outros sites;</li><li>Você pode desativar a publicidade personalizada acessando as <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>. Também é possível desativar o uso de cookies de alguns fornecedores terceirizados em <a href="https://optout.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>;</li><li>Saiba como o Google usa dados de sites parceiros em <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a> e consulte a Política de Privacidade do Google em <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li></ul>'
+      + '<p>Os anúncios são identificados como publicidade e não configuram endosso do Portal Era da IA aos produtos ou serviços anunciados.</p>'
+      + '<h3>5. Compartilhamento</h3>'
+      + '<p>Não compartilhamos seus dados pessoais com terceiros, exceto: (a) com prestadores que operam o site (hospedagem, medição de audiência e publicidade), apenas para essa finalidade; (b) quando exigido por lei ou ordem judicial; ou (c) com o seu consentimento expresso.</p>'
+      + '<h3>6. Seus direitos (LGPD)</h3>'
+      + '<p>Você tem direito a confirmar a existência de tratamento, acessar, corrigir, anonizar, bloquear ou eliminar seus dados pessoais, além de revogar consentimentos. Para exercer qualquer direito, escreva para <a href="mailto:contato@portaleradaia.com">contato@portaleradaia.com</a>. Responderemos no menor prazo possível, dentro dos limites legais.</p>'
+      + '<h3>7. Segurança e retenção</h3>'
+      + '<p>Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados contra acessos não autorizados. Mensagens de contato são mantidas apenas pelo tempo necessário para atendimento e registro editorial. Nenhum sistema, porém, é absolutamente seguro.</p>'
+      + '<h3>8. Links externos e menores</h3>'
+      + '<p>O portal contém links para sites de terceiros, cujas práticas de privacidade não controlamos — recomendamos ler as políticas desses sites. Nosso conteúdo é dirigido ao público geral e não é destinado a crianças menores de 13 anos.</p>'
+      + '<h3>9. Alterações desta política</h3>'
+      + '<p>Podemos atualizar esta política para refletir mudanças legais ou do site. A versão vigente será sempre a publicada nesta página, com a data de atualização indicada no topo.</p>'
+      + '<p><strong>Encarregado de contato:</strong> Portal Era da IA — <a href="mailto:contato@portaleradaia.com">contato@portaleradaia.com</a></p>'
+  },
+  termos: {
+    title: 'Termos de Uso',
+    updated: 'Última atualização: 8 de dezembro de 2026 · Aplica-se ao site portaleradaia.com',
+    body: ''
+      + '<p>Bem-vindo ao <strong>Portal Era da IA (portaleradaia.com)</strong>. Ao acessar e usar este site, você concorda com estes Termos de Uso. Se não concordar com alguma condição, por favor, não utilize o portal.</p>'
+      + '<h3>1. O serviço</h3>'
+      + '<p>O Portal Era da IA é um veículo jornalístico digital que publica notícias, análises, entrevistas e conteúdos explicativos sobre tecnologia e inteligência artificial, de acesso gratuito, sustentado por publicidade. Podemos alterar, suspender ou encerrar seções e funcionalidades a qualquer momento, buscando sempre avisar quando a mudança afetar o leitor de forma relevante.</p>'
+      + '<h3>2. Uso permitido</h3>'
+      + '<ul><li>Ler, compartilhar links e citar trechos curtos com crédito e link para a matéria original;</li><li>Usar o conteúdo para fins pessoais, educacionais e não comerciais;</li><li>Entrar em contato com a redação pelos canais oficiais.</li></ul>'
+      + '<h3>3. Uso proibido</h3>'
+      + '<ul><li>Reproduzir matérias na íntegra, de forma comercial ou sem crédito;</li><li>Remover avisos de direitos autorais ou marcas do portal;</li><li>Tentar acessar áreas restritas, interferir no funcionamento do site ou coletar dados de forma automatizada em larga escala (scraping) sem autorização;</li><li>Publicar ou transmitir, por meio de nossos canais, conteúdo ilegal, ofensivo, enganoso ou que viole direitos de terceiros;</li><li>Fazer-se passar pelo Portal Era da IA ou por sua redação.</li></ul>'
+      + '<h3>4. Propriedade intelectual</h3>'
+      + '<p>Textos, identidade visual, logotipo, ilustrações e demais conteúdos do portal são protegidos por direitos autorais e pertencem ao Portal Era da IA ou a seus autores e parceiros licenciantes. Marcas de terceiros citadas nas matérias pertencem aos seus respectivos donos e são mencionadas apenas para fins jornalísticos.</p>'
+      + '<h3>5. Conteúdo editorial e precisão</h3>'
+      + '<p>Trabalhamos para publicar informações corretas e atualizadas, mas a tecnologia muda rápido: não garantimos que todo conteúdo esteja completo ou livre de erros a todo momento. Conteúdos de análise e opinião expressam a visão de seus autores. Nada no portal constitui aconselhamento profissional, jurídico, médico, financeiro ou de investimentos. Erros identificados serão corrigidos com transparência.</p>'
+      + '<h3>6. Publicidade e links de terceiros</h3>'
+      + '<p>O site exibe publicidade, incluindo anúncios do Google AdSense, sempre identificados como tal. Anúncios e links externos levam a sites de terceiros, sobre os quais não temos controle nem responsabilidade. A contratação de produtos ou serviços anunciados é uma relação exclusiva entre você e o anunciante.</p>'
+      + '<h3>7. Limitação de responsabilidade</h3>'
+      + '<p>Na máxima extensão permitida pela lei, o Portal Era da IA não se responsabiliza por danos decorrentes do uso ou da impossibilidade de uso do site, de decisões tomadas com base em seus conteúdos ou de conteúdos de terceiros nele vinculados. O acesso é fornecido “como está”, sem garantias de disponibilidade contínua.</p>'
+      + '<h3>8. Privacidade</h3>'
+      + '<p>O tratamento de dados pessoais segue nossa Política de Privacidade, que faz parte destes Termos.</p>'
+      + '<h3>9. Alterações e lei aplicável</h3>'
+      + '<p>Podemos atualizar estes Termos a qualquer momento; a versão publicada nesta página é a vigente. Estes Termos são regidos pelas leis da República Federativa do Brasil, e fica eleito o foro da comarca de São Paulo/SP para dirimir eventuais conflitos, salvo disposição legal em contrário.</p>'
+      + '<p>Dúvidas sobre estes Termos: <a href="mailto:contato@portaleradaia.com">contato@portaleradaia.com</a>.</p>'
+  },
+  contato: {
+    title: 'Contato',
+    updated: 'Fale com o Portal Era da IA · Respondemos em dias úteis',
+    body: ''
+      + '<p>Quer sugerir uma pauta, apontar uma correção, propor uma parceria ou falar sobre publicidade? Você está no lugar certo. Lemos todas as mensagens que chegam à redação.</p>'
+      + '<div class="contact-box"><p style="margin:0"><strong>E-mails da redação</strong><br>Contato geral: <a href="mailto:contato@portaleradaia.com">contato@portaleradaia.com</a><br>Pautas e correções: <a href="mailto:redacao@portaleradaia.com">redacao@portaleradaia.com</a><br><br><strong>Site:</strong> portaleradaia.com · São Paulo, Brasil</p></div>'
+      + '<h3>Envie sua mensagem</h3>'
+      + '<p>Preencha o formulário abaixo. Ao enviar, seu aplicativo de e-mail será aberto com a mensagem pronta para <strong>contato@portaleradaia.com</strong> — assim, nenhum dado fica guardado no site.</p>'
+      + '<form class="contact-form" id="contactForm">'
+      + '<label>Seu nome<input type="text" name="nome" required placeholder="Como podemos te chamar?" autocomplete="name"></label>'
+      + '<label>Seu e-mail<input type="email" name="email" required placeholder="voce@exemplo.com" autocomplete="email"></label>'
+      + '<label>Assunto<select name="assunto"><option>Sugestão de pauta</option><option>Correção de matéria</option><option>Publicidade e parcerias</option><option>Dúvida sobre privacidade / LGPD</option><option>Outro assunto</option></select></label>'
+      + '<label>Sua mensagem<textarea name="mensagem" required placeholder="Escreva sua mensagem…"></textarea></label>'
+      + '<button class="btn" type="submit">Enviar por e-mail →</button>'
+      + '<p class="form-note">Ao enviar, você concorda com nossa Política de Privacidade. Não envie senhas ou dados sensíveis por este formulário.</p>'
+      + '</form>'
+  }
+};
+var pageOverlay = document.getElementById('pageOverlay');
+var lastPageFocus = null;
+function openPage(key){
+  var p = PAGES[key]; if(!p) return;
+  lastPageFocus = document.activeElement;
+  if(reader.classList.contains('open')) closeArticle();
+  document.getElementById('pageTitle').textContent = p.title;
+  document.getElementById('pageUpdated').textContent = p.updated;
+  document.getElementById('pageBody').innerHTML = p.body;
+  pageOverlay.classList.add('open');
+  pageOverlay.querySelector('.page-panel').scrollTop = 0;
+  document.getElementById('pageClose').focus();
+  var form = document.getElementById('contactForm');
+  if(form){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var fd = new FormData(form);
+      var subject = '[Portal Era da IA] ' + (fd.get('assunto') || 'Contato pelo site');
+      var bodyTxt = 'Nome: ' + (fd.get('nome')||'') + '\nE-mail: ' + (fd.get('email')||'') + '\nAssunto: ' + (fd.get('assunto')||'') + '\n\n' + (fd.get('mensagem')||'');
+      window.location.href = 'mailto:contato@portaleradaia.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyTxt);
+    });
+  }
+}
+function closePage(){
+  pageOverlay.classList.remove('open');
+  if(lastPageFocus && lastPageFocus.focus) lastPageFocus.focus();
+}
+document.querySelectorAll('[data-page]').forEach(function(btn){
+  btn.addEventListener('click', function(){ openPage(btn.getAttribute('data-page')); });
+});
+document.getElementById('pageClose').addEventListener('click', closePage);
+pageOverlay.addEventListener('click', function(e){ if(e.target===pageOverlay) closePage(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePage(); });
+</script>
+<script>
+/* ================= HOLO-FOIL CLOTH (three.js 0.160.0) ================= */
+(function(){
+  var canvas = document.getElementById('gl');
+  function fail(){ document.body.classList.add('no-webgl'); }
+  var glCtx = null;
+  try{ glCtx = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); }catch(e){}
+  if(!window.THREE || !glCtx){ fail(); return; }
+
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true, powerPreference:'high-performance'});
+  }catch(e){ fail(); return; }
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, window.innerWidth/window.innerHeight, 0.1, 100);
+
+  /* ---- foil texture: Courier New, 30px, caps, foil-stamped inks ---- */
+  function makeTexture(){
+    var c = document.createElement('canvas'); c.width = 1024; c.height = 640;
+    var x = c.getContext('2d');
+    x.fillStyle = '#1e232f'; x.fillRect(0,0,1024,640);
+    /* weave */
+    x.globalAlpha = 0.05; x.strokeStyle = '#ffffff';
+    for(var i=0;i<1024;i+=4){ x.beginPath(); x.moveTo(i,0); x.lineTo(i,640); x.stroke(); }
+    for(var j=0;j<640;j+=4){ x.beginPath(); x.moveTo(0,j); x.lineTo(1024,j); x.stroke(); }
+    x.globalAlpha = 1;
+    var lines = [
+      'INTELIGENCIA ARTIFICIAL','TECNOLOGIA & IA','AGENTES · MODELOS · DADOS',
+      'FUTURO EM CONSTRUCAO','EDICAO ESPECIAL — DEZEMBRO','MAQUINAS QUE APRENDEM',
+      'CIENCIA · GADGETS · SOFTWARE','SAO PAULO — BRASIL','INTELIGENCIA ARTIFICIAL'
+    ];
+    var inks = ['rgba(20,8,46,0.80)','rgba(92,38,42,0.78)','rgba(148,28,82,0.82)','rgba(233,235,244,0.16)'];
+    x.textBaseline = 'middle';
+    for(var r=0;r<13;r++){
+      var y = 42 + r*48;
+      var off = (r%2) * -140 + ((r*67)%90);
+      x.font = '700 30px "Courier New", Courier, monospace';
+      for(var k=0;k<3;k++){
+        var txt = lines[(r+k) % lines.length];
+        x.fillStyle = inks[(r+k) % inks.length];
+        try{ x.letterSpacing = '6px'; }catch(e){}
+        x.fillText(txt, off + k*430, y);
+      }
+    }
+    /* green stamp */
+    x.save();
+    x.translate(806,470); x.rotate(-0.16);
+    x.strokeStyle = 'rgba(124,188,84,0.9)'; x.lineWidth = 3; x.strokeRect(-118,-44,236,88);
+    x.fillStyle = 'rgba(124,188,84,0.92)'; x.font = '700 30px "Courier New", Courier, monospace';
+    x.textAlign = 'center';
+    x.fillText('IA · 2026', 0, -6);
+    x.font = '700 17px "Courier New", Courier, monospace';
+    x.fillText('DESTAQUE DO DIA', 0, 24);
+    x.restore();
+    /* big ghost glyph */
+    x.fillStyle = 'rgba(233,235,244,0.07)'; x.font = '700 300px "Courier New", Courier, monospace';
+    x.textAlign = 'center'; x.fillText('IA', 300, 330); x.textAlign = 'left';
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    return tex;
+  }
+
+  /* ---- cloth: Verlet 42 x 42 ---- */
+  var N = 42, W = 3.6, H = 2.3;
+  var COUNT = N*N;
+  var pos = new Float32Array(COUNT*3), prev = new Float32Array(COUNT*3), orig = new Float32Array(COUNT*3);
+  /* 11 summed waves = frame-one drape */
+  var waves = [];
+  (function(){
+    var seed = 7;
+    function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+    for(var k=0;k<11;k++){
+      waves.push({ fx:1.1 + rnd()*3.4, fy:0.8 + rnd()*2.8, ph:rnd()*6.283, am:0.16/Math.pow(1.55,k) });
+    }
+  })();
+  function drapeZ(u,v){
+    var z = 0;
+    for(var k=0;k<waves.length;k++){ var w = waves[k]; z += w.am * Math.sin(u*w.fx + w.ph) * Math.cos(v*w.fy + w.ph*1.7); }
+    return z;
+  }
+  function layOut(){
+    for(var iy=0;iy<N;iy++) for(var ix=0;ix<N;ix++){
+      var i = iy*N+ix, u = ix/(N-1), v = iy/(N-1);
+      var X = (u-0.5)*W, Y = (0.5-v)*H;
+      var Z = drapeZ(u*2-1, v*2-1) - 0.22*Math.sin(u*Math.PI)*Math.sin(v*Math.PI);
+      orig[i*3]=X; orig[i*3+1]=Y; orig[i*3+2]=Z;
+      pos[i*3]=X; pos[i*3+1]=Y; pos[i*3+2]=Z;
+      prev[i*3]=X; prev[i*3+1]=Y; prev[i*3+2]=Z;
+    }
+  }
+  layOut();
+
+  var consA=[], consB=[], consR=[];
+  function addC(a,b){
+    var dx=orig[a*3]-orig[b*3], dy=orig[a*3+1]-orig[b*3+1], dz=orig[a*3+2]-orig[b*3+2];
+    consA.push(a); consB.push(b); consR.push(Math.sqrt(dx*dx+dy*dy+dz*dz));
+  }
+  for(var iy2=0;iy2<N;iy2++) for(var ix2=0;ix2<N;ix2++){
+    var id2 = iy2*N+ix2;
+    if(ix2<N-1) addC(id2, id2+1);
+    if(iy2<N-1) addC(id2, id2+N);
+  }
+  var CA = new Int32Array(consA), CB = new Int32Array(consB), CR = new Float32Array(consR), NC = CA.length;
+
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var idx = [];
+  for(var iy3=0;iy3<N-1;iy3++) for(var ix3=0;ix3<N-1;ix3++){
+    var a=iy3*N+ix3, b=a+1, c2=a+N, d=c2+1;
+    idx.push(a,c2,b, b,c2,d);
+  }
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+
+  var uniforms = {
+    map:{ value: makeTexture() },
+    uTime:{ value: 0 }
+  };
+  var mat = new THREE.ShaderMaterial({
+    uniforms: uniforms,
+    side: THREE.DoubleSide,
+    vertexShader: [
+      'varying vec2 vUv; varying vec3 vN; varying vec3 vV;',
+      'void main(){',
+      '  vUv = uv;',
+      '  vec4 wp = modelMatrix * vec4(position,1.0);',
+      '  vN = normalize(mat3(modelMatrix) * normal);',
+      '  vV = normalize(cameraPosition - wp.xyz);',
+      '  gl_Position = projectionMatrix * viewMatrix * wp;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform sampler2D map; uniform float uTime;',
+      'varying vec2 vUv; varying vec3 vN; varying vec3 vV;',
+      'vec3 wash(float t, vec3 c1, vec3 c2, vec3 c3){',
+      '  float a = smoothstep(0.0,0.5,t); float b = smoothstep(0.5,1.0,t);',
+      '  return mix(mix(c1,c2,a), c3, b);',
+      '}',
+      'void main(){',
+      '  vec3 N = normalize(vN); vec3 V = normalize(vV);',
+      '  if(!gl_FrontFacing) N = -N;',
+      '  float ndv = abs(dot(N,V));',
+      '  float ang = 1.0 - ndv;',
+      '  vec3 tex = texture2D(map, vUv).rgb;',
+      '  vec3 foil = vec3(0.118,0.137,0.184);',
+      '  /* foil-stamped print: ink at ~79%, 6% holo bleed */',
+      '  vec3 col = mix(foil, tex, 0.79);',
+      '  /* three rainbow washes — green skipped */',
+      '  float band = fract(vUv.x*0.9 + vUv.y*0.55 + ang*1.35 + sin(uTime*0.05)*0.02);',
+      '  vec3 w1 = wash(band, vec3(0.85,0.16,0.50), vec3(0.55,0.30,0.95), vec3(0.20,0.55,0.90));',
+      '  vec3 w2 = wash(fract(band+0.33), vec3(0.95,0.45,0.15), vec3(0.85,0.16,0.50), vec3(0.55,0.30,0.95));',
+      '  vec3 w3 = wash(fract(band+0.66), vec3(0.20,0.55,0.90), vec3(0.95,0.45,0.15), vec3(0.85,0.16,0.50));',
+      '  vec3 holo = (w1 + w2 + w3) / 3.0;',
+      '  /* thin-film tint from view angle */',
+      '  float film = sin(ndv*11.0 + vUv.x*7.0 + vUv.y*5.0)*0.5+0.5;',
+      '  col += holo * (0.06 + ang*0.38) ;',
+      '  col += holo * film * ang * 0.22;',
+      '  /* fresnel rim */',
+      '  float fres = pow(ang, 2.4);',
+      '  col += mix(vec3(0.58,0.11,0.32), vec3(0.35,0.48,0.95), film) * fres * 0.85;',
+      '  /* glints facing the camera */',
+      '  vec3 L = normalize(vec3(0.45,0.75,0.6));',
+      '  float spec = pow(max(dot(reflect(-L,N), V), 0.0), 70.0);',
+      '  col += vec3(1.0,0.95,0.9) * spec * 0.9;',
+      '  float diff = 0.55 + 0.45*max(dot(N,L),0.0);',
+      '  col *= diff;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n')
+  });
+  var mesh = new THREE.Mesh(geo, mat);
+  var group = new THREE.Group();
+  group.add(mesh);
+  scene.add(group);
+
+  /* ---- camera orbit: 32° fov, damping .084, speed .30, dist 2.8–8.8, no pan ---- */
+  var cam = { az:0.0, pol:1.22, dist:5.4, tAz:0.0, tPol:1.22, tDist:5.4 };
+  function placeCamera(){
+    cam.az   += (cam.tAz   - cam.az)  * 0.084;
+    cam.pol  += (cam.tPol  - cam.pol) * 0.084;
+    cam.dist += (cam.tDist - cam.dist)* 0.084;
+    camera.position.set(
+      cam.dist*Math.sin(cam.pol)*Math.sin(cam.az),
+      cam.dist*Math.cos(cam.pol),
+      cam.dist*Math.sin(cam.pol)*Math.cos(cam.az)
+    );
+    camera.lookAt(0,0,0);
+  }
+
+  /* ---- interaction: grab cloth / orbit / zoom / double-tap reset ---- */
+  var ray = new THREE.Raycaster();
+  var ndc = new THREE.Vector2();
+  var grab = { active:false, idx:-1, point:new THREE.Vector3(), target:new THREE.Vector3(), plane:new THREE.Plane(), vel:new THREE.Vector3(), last:new THREE.Vector3(), lastT:0 };
+  var orbit = { active:false, x:0, y:0 };
+  var lastTap = 0;
+
+  function setNDC(e){
+    var r = canvas.getBoundingClientRect();
+    ndc.x = ((e.clientX - r.left)/r.width)*2 - 1;
+    ndc.y = -((e.clientY - r.top)/r.height)*2 + 1;
+  }
+  function resetCloth(){ layOut(); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); }
+  window.__resetCloth = resetCloth;
+
+  canvas.addEventListener('pointerdown', function(e){
+    var now = performance.now();
+    if(now - lastTap < 300){ resetCloth(); lastTap = 0; return; }
+    lastTap = now;
+    canvas.setPointerCapture(e.pointerId);
+    setNDC(e);
+    ray.setFromCamera(ndc, camera);
+    var hit = ray.intersectObject(mesh);
+    if(hit.length){
+      var uv = hit[0].uv;
+      var gx = Math.round(uv.x*(N-1)), gy = Math.round((1-uv.y)*(N-1));
+      grab.idx = gy*N + gx;
+      grab.active = true;
+      grab.point.set(pos[grab.idx*3], pos[grab.idx*3+1], pos[grab.idx*3+2]);
+      grab.target.copy(grab.point); grab.last.copy(grab.point);
+      grab.vel.set(0,0,0); grab.lastT = now;
+      var nrm = new THREE.Vector3();
+      camera.getWorldDirection(nrm);
+      grab.plane.setFromNormalAndCoplanarPoint(nrm, grab.point);
+      canvas.classList.add('grabbing');
+    } else {
+      orbit.active = true; orbit.x = e.clientX; orbit.y = e.clientY;
+    }
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(grab.active){
+      setNDC(e);
+      ray.setFromCamera(ndc, camera);
+      var p = new THREE.Vector3();
+      if(ray.ray.intersectPlane(grab.plane, p)){
+        grab.target.copy(p);
+        var now = performance.now(), dt = Math.max(1, now - grab.lastT)/1000;
+        grab.vel.copy(p).sub(grab.last).divideScalar(dt);
+        if(grab.vel.length() > 6) grab.vel.setLength(6);
+        grab.last.copy(p); grab.lastT = now;
+      }
+    } else if(orbit.active){
+      var dx = e.clientX - orbit.x, dy = e.clientY - orbit.y;
+      orbit.x = e.clientX; orbit.y = e.clientY;
+      cam.tAz   -= dx * 0.30 * 0.012;
+      cam.tPol  -= dy * 0.30 * 0.012;
+      cam.tPol = Math.max(0.35, Math.min(2.6, cam.tPol));
+    }
+  });
+  function endPointer(e){
+    if(grab.active){
+      /* flick: hand the tracked momentum to the 5×5 neighbourhood */
+      var gx = grab.idx % N, gy = Math.floor(grab.idx / N);
+      for(var oy=-2;oy<=2;oy++) for(var ox=-2;ox<=2;ox++){
+        var x2 = gx+ox, y2 = gy+oy;
+        if(x2<0||y2<0||x2>=N||y2>=N) continue;
+        var ii = y2*N+x2;
+        var wgt = Math.exp(-(ox*ox+oy*oy)/2.2);
+        prev[ii*3]   = pos[ii*3]   - grab.vel.x * wgt * (1/60);
+        prev[ii*3+1] = pos[ii*3+1] - grab.vel.y * wgt * (1/60);
+        prev[ii*3+2] = pos[ii*3+2] - grab.vel.z * wgt * (1/60);
+      }
+      grab.active = false; grab.idx = -1;
+      canvas.classList.remove('grabbing');
+    }
+    orbit.active = false;
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault();
+    cam.tDist = Math.max(2.8, Math.min(8.8, cam.tDist + e.deltaY*0.004));
+  }, {passive:false});
+
+  /* ---- simulation: fixed 60 Hz, max 3 steps/frame, no gravity ---- */
+  var DAMP = 0.972, STIFF = 0.22, STEP = 1/60;
+  var simTime = 0;
+  function simulate(dt){
+    simTime += dt;
+    var wind = 0.00006;
+    var i, k;
+    for(i=0;i<COUNT;i++){
+      var ix3 = i*3;
+      var px = pos[ix3], py = pos[ix3+1], pz = pos[ix3+2];
+      var vx = (px - prev[ix3]) * DAMP, vy = (py - prev[ix3+1]) * DAMP, vz = (pz - prev[ix3+2]) * DAMP;
+      var fz = Math.sin(simTime*0.7 + px*1.4 + py*0.9) * wind * 60;
+      var fx = Math.cos(simTime*0.43 + py*1.1) * wind * 30;
+      prev[ix3]=px; prev[ix3+1]=py; prev[ix3+2]=pz;
+      pos[ix3]   = px + vx + fx*dt;
+      pos[ix3+1] = py + vy;
+      pos[ix3+2] = pz + vz + fz*dt;
+      /* gentle anchor: soft settle back toward the drape */
+      pos[ix3]   += (orig[ix3]   - pos[ix3])  * 0.0016;
+      pos[ix3+1] += (orig[ix3+1] - pos[ix3+1])* 0.0016;
+      pos[ix3+2] += (orig[ix3+2] - pos[ix3+2])* 0.0016;
+    }
+    if(grab.active && grab.idx >= 0){
+      /* pull the grabbed point on its camera-facing plane, 5×5 Gaussian falloff */
+      grab.point.lerp(grab.target, 0.31);
+      var gx = grab.idx % N, gy = Math.floor(grab.idx / N);
+      for(var oy=-2;oy<=2;oy++) for(var ox=-2;ox<=2;ox++){
+        var x2=gx+ox, y2=gy+oy;
+        if(x2<0||y2<0||x2>=N||y2>=N) continue;
+        var ii=(y2*N+x2)*3;
+        var wgt = (ox===0&&oy===0) ? 1 : Math.exp(-(ox*ox+oy*oy)/2.2)*0.55;
+        pos[ii]   += (grab.point.x - pos[ii])  * wgt;
+        pos[ii+1] += (grab.point.y - pos[ii+1])* wgt;
+        pos[ii+2] += (grab.point.z - pos[ii+2])* wgt;
+      }
+    }
+    for(var pass=0; pass<6; pass++){
+      for(k=0;k<NC;k++){
+        var a = CA[k]*3, b = CB[k]*3;
+        var dx = pos[b]-pos[a], dy = pos[b+1]-pos[a+1], dz = pos[b+2]-pos[a+2];
+        var d = Math.sqrt(dx*dx+dy*dy+dz*dz) || 0.0001;
+        var diff = (d - CR[k]) / d * 0.5 * STIFF;
+        dx*=diff; dy*=diff; dz*=diff;
+        pos[a]+=dx; pos[a+1]+=dy; pos[a+2]+=dz;
+        pos[b]-=dx; pos[b+1]-=dy; pos[b+2]-=dz;
+      }
+    }
+  }
+
+  /* ---- render loop: pauses when hidden ---- */
+  var raf = null, lastTs = 0, acc = 0, running = false;
+  function frame(ts){
+    if(!running) return;
+    raf = requestAnimationFrame(frame);
+    if(!lastTs) lastTs = ts;
+    var delta = Math.min(0.1, (ts - lastTs)/1000); lastTs = ts;
+    acc += delta;
+    var steps = 0;
+    while(acc >= STEP && steps < 3){ simulate(STEP); acc -= STEP; steps++; }
+    if(steps === 3) acc = 0;
+    uniforms.uTime.value = ts/1000;
+    /* alive at rest: 0.00006 drift + 70 s bob */
+    group.rotation.y += 0.00006 * 60 * delta;
+    group.position.y = Math.sin((ts/1000) * (Math.PI*2/70)) * 0.05;
+    geo.attributes.position.needsUpdate = true;
+    geo.computeVertexNormals();
+    placeCamera();
+    renderer.render(scene, camera);
+  }
+  function start(){ if(running) return; running = true; lastTs = 0; acc = 0; raf = requestAnimationFrame(frame); }
+  function stop(){ running = false; if(raf) cancelAnimationFrame(raf); }
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  window.addEventListener('resize', function(){
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+  start();
+})();
+</script>
+</body>
+</html>
