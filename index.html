@@ -1,14 +1,28 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<script>
+/* Tema: escuro é o padrão; a preferência salva do visitante é aplicada antes da pintura. */
+(function(){
+  var theme = 'dark';
+  try{
+    var saved = window.localStorage.getItem('portalEraDaIA.theme');
+    if(saved === 'light' || saved === 'dark') theme = saved;
+  }catch(e){}
+  document.documentElement.setAttribute('data-theme', theme);
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if(meta) meta.setAttribute('content', theme);
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQb3J0YWwgRXJhIGRhIElBIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGVpYS1mIiB4MT0iNiIgeTE9IjYiIHgyPSI1OCIgeTI9IjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhGN0JGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1N0M3RTMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iNjEiIGhlaWdodD0iNjEiIHJ4PSIxNCIgZmlsbD0iIzBCMEQxNiIvPgogIDxwYXRoIGQ9Ik00NS41IDE1LjkgQTIxIDIxIDAgMSAwIDQ1LjUgNDguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BlaWEtZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNTEiIGN5PSIzMiIgcj0iNC4yIiBmaWxsPSIjNTdDN0UzIi8+CiAgPHBhdGggZD0iTTI0LjUgNDMuNSBMMzIgMjIgTDM5LjUgNDMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BlaWEtZikiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcuOCAzNi41IEgzNi4yIiBzdHJva2U9IiM1N0M3RTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQb3J0YWwgRXJhIGRhIElBIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGVpYS1mIiB4MT0iNiIgeTE9IjYiIHgyPSI1OCIgeTI9IjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhGN0JGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1N0M3RTMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iNjEiIGhlaWdodD0iNjEiIHJ4PSIxNCIgZmlsbD0iIzBCMEQxNiIvPgogIDxwYXRoIGQ9Ik00NS41IDE1LjkgQTIxIDIxIDAgMSAwIDQ1LjUgNDguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BlaWEtZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNTEiIGN5PSIzMiIgcj0iNC4yIiBmaWxsPSIjNTdDN0UzIi8+CiAgPHBhdGggZD0iTTI0LjUgNDMuNSBMMzIgMjIgTDM5LjUgNDMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BlaWEtZikiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcuOCAzNi41IEgzNi4yIiBzdHJva2U9IiM1N0M3RTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
 <title>Portal Era da IA — Notícias de tecnologia e inteligência artificial</title>
 <style>
   :root{
+    color-scheme:dark;
     --void:#050508;
     --glow-1:#121521;
     --glow-2:#090a10;
@@ -28,6 +42,28 @@
     --amber:#f0a24a;
     --cyan:#57c7e3;
     --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  /* ---------- modo claro: jornal/revista premium ---------- */
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --void:#F8FAFC;
+    --glow-1:#FFFFFF;
+    --glow-2:#F1F5F9;
+    --foil:#E2E8F0;
+    --foil-2:#F1F5F9;
+    --ink-purple:#2a1454;
+    --ink-rust:#7a2e35;
+    --ink-magenta:#941c52;
+    --stamp:#3E7C1F;
+    --paper:#0F172A;
+    --muted:#475569;
+    --line:#E2E8F0;
+    --panel:#F8FAFC;
+    --panel-2:#FFFFFF;
+    --magenta:#C2186B;
+    --violet:#6D4BD8;
+    --amber:#B45309;
+    --cyan:#0284C7;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -96,12 +132,33 @@
   .brand-logo{width:46px;height:46px;flex:0 0 auto;display:block}
   .brand-text{display:block;line-height:1}
   .head-tools{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .head-controls{display:flex;align-items:center;gap:8px}
+  .theme-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;min-height:44px;padding:0;flex:0 0 auto;
+    border:1px solid var(--line);border-radius:999px;background:rgba(5,5,8,.55);
+    color:var(--muted);cursor:pointer;
+    transition:color .2s ease,border-color .2s ease,background-color .2s ease;
+  }
+  .theme-toggle:hover{color:var(--paper);border-color:var(--violet)}
+  .theme-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .theme-toggle svg{width:19px;height:19px;display:block}
+  .theme-toggle .icon-moon{display:none}
+  :root[data-theme="light"] .theme-toggle .icon-sun{display:none}
+  :root[data-theme="light"] .theme-toggle .icon-moon{display:block}
   .lang-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(5,5,8,.55)}
   .lang-switch button{min-height:28px;padding:4px 11px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:"Courier New",Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer}
   .lang-switch button:hover{color:var(--paper)}
   .lang-switch button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   .lang-switch button[aria-pressed="true"]{background:linear-gradient(120deg,var(--violet),var(--cyan));color:#0a0b12}
-  @media (max-width:760px){.brand-logo{width:38px;height:38px}.brand{gap:9px}}
+  @media (max-width:760px){
+    .brand-logo{width:38px;height:38px}.brand{gap:9px}
+    .masthead{flex-wrap:wrap;gap:8px 12px}
+    .brand .brand-top{font-size:19px;letter-spacing:.1em;white-space:nowrap}
+    .brand .brand-sub{font-size:9.5px;letter-spacing:.14em;white-space:nowrap}
+    .head-tools{flex:1 1 100%;align-items:flex-end}
+    .theme-toggle{width:40px;height:40px;min-height:40px}
+  }
   nav.sections{border-top:1px solid var(--line)}
   nav.sections ul{
     list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
@@ -299,8 +356,65 @@
     float:right;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);
     background:transparent;color:var(--paper);font-size:20px;cursor:pointer;line-height:1;
   }
+  /* ---------- modo claro: superfícies e leitura ---------- */
+  :root[data-theme="light"] body{background:#F8FAFC}
+  :root[data-theme="light"] .stage-glow{
+    background:
+      radial-gradient(1100px 620px at 72% 18%, rgba(148,28,82,.07), transparent 62%),
+      radial-gradient(900px 560px at 18% 30%, rgba(87,199,227,.12), transparent 65%),
+      radial-gradient(ellipse at 50% 38%, #FFFFFF 0%, #F8FAFC 58%, #F1F5F9 100%);
+  }
+  :root[data-theme="light"] #gl{opacity:.13}
+  :root[data-theme="light"] .stage-grain{opacity:.08}
+  :root[data-theme="light"] .stage-vignette{background:radial-gradient(ellipse at 50% 42%, transparent 60%, rgba(15,23,42,.05) 100%)}
+  :root[data-theme="light"] #poster{
+    background:
+      radial-gradient(700px 380px at 70% 30%, rgba(224,68,143,.14), transparent 60%),
+      radial-gradient(600px 420px at 25% 55%, rgba(87,199,227,.16), transparent 60%),
+      linear-gradient(135deg,#FFFFFF,#F1F5F9 55%,#EDE9FE);
+  }
+  :root[data-theme="light"] #poster .poster-word{color:rgba(15,23,42,.32)}
+  :root[data-theme="light"] .site-head{background:rgba(255,255,255,.92);box-shadow:0 1px 12px rgba(15,23,42,.05)}
+  :root[data-theme="light"] .lang-switch{background:#F1F5F9}
+  :root[data-theme="light"] .lang-switch button[aria-pressed="true"]{background:linear-gradient(120deg,#8F7BFF,#57C7E3);color:#0A0B12}
+  :root[data-theme="light"] .theme-toggle{background:#F1F5F9;color:#475569}
+  :root[data-theme="light"] .theme-toggle:hover{color:#0F172A;background:#FFFFFF}
+  :root[data-theme="light"] .ticker{background:#FFFFFF}
+  :root[data-theme="light"] .kicker{background:#FFFFFF;border-color:rgba(62,124,31,.45)}
+  :root[data-theme="light"] .hero h1{text-shadow:none}
+  :root[data-theme="light"] .hero p.lede{color:#334155;text-shadow:none}
+  :root[data-theme="light"] .btn{background:#0F172A;color:#FFFFFF;box-shadow:0 8px 20px rgba(15,23,42,.16)}
+  :root[data-theme="light"] .btn:hover{background:#1E293B}
+  :root[data-theme="light"] .btn.ghost{background:rgba(255,255,255,.85);color:#0F172A;border-color:#CBD5E1;box-shadow:none}
+  :root[data-theme="light"] .btn.ghost:hover{background:#FFFFFF}
+  :root[data-theme="light"] .card{box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.05)}
+  :root[data-theme="light"] .card:hover{border-color:#CBD5E1;box-shadow:0 2px 6px rgba(15,23,42,.07),0 16px 32px rgba(15,23,42,.08)}
+  :root[data-theme="light"] .thumb .cat{background:rgba(5,5,8,.78);color:#E9EBF4;border-color:rgba(233,235,244,.25)}
+  :root[data-theme="light"] .chip{background:#FFFFFF}
+  :root[data-theme="light"] .chip[aria-pressed="true"]{background:#0F172A;color:#FFFFFF;border-color:#0F172A}
+  :root[data-theme="light"] .searchbox input{background:#FFFFFF}
+  :root[data-theme="light"] .explain article{box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.05)}
+  :root[data-theme="light"] .newsletter{color:#F8FAFC;box-shadow:0 16px 36px rgba(28,10,52,.20)}
+  :root[data-theme="light"] .newsletter p{color:#D9DEEC}
+  :root[data-theme="light"] .newsletter .btn{background:#7CBC54;color:#08130A;box-shadow:none}
+  :root[data-theme="light"] .newsletter .btn:hover{background:#8FD07A}
+  :root[data-theme="light"] footer.site-foot{background:#FFFFFF}
+  :root[data-theme="light"] .foot-nav button{background:#FFFFFF}
+  :root[data-theme="light"] .foot-nav button:hover,:root[data-theme="light"] .foot-nav button:focus-visible{color:#0F172A;background:rgba(62,124,31,.10)}
+  :root[data-theme="light"] .page-overlay,:root[data-theme="light"] .reader{background:rgba(15,23,42,.45)}
+  :root[data-theme="light"] .page-panel,:root[data-theme="light"] .reader-panel{background:#FFFFFF;box-shadow:0 24px 60px rgba(15,23,42,.22)}
+  :root[data-theme="light"] .page-panel p,:root[data-theme="light"] .page-panel li,:root[data-theme="light"] .reader-panel .rbody p{color:#334155}
+  :root[data-theme="light"] .page-panel a{color:#2F6B14}
+  :root[data-theme="light"] .contact-box{background:#F8FAFC}
+  :root[data-theme="light"] .contact-form input,:root[data-theme="light"] .contact-form textarea,:root[data-theme="light"] .contact-form select{background:#FFFFFF}
+  :root[data-theme="light"] .contact-form .btn{background:#3E7C1F;color:#FFFFFF;box-shadow:none}
+  :root[data-theme="light"] .contact-form .btn:hover{background:#356B1A}
+  body,.site-head,.ticker,.content,.card,.explain article,footer.site-foot,.page-panel,.reader-panel,.chip,.searchbox input,.lang-switch,.theme-toggle{
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
   @media (prefers-reduced-motion:reduce){
     .ticker-move{animation:none}
+    body,.site-head,.ticker,.content,.card,.explain article,footer.site-foot,.page-panel,.reader-panel,.chip,.searchbox input,.lang-switch,.theme-toggle{transition:none}
     .ticker-tag .dot{animation:none}
     html{scroll-behavior:auto}
   }
@@ -325,10 +439,16 @@
         </span>
       </a>
       <div class="head-tools">
-        <div class="lang-switch" role="group" aria-label="Idioma · Language · Idioma">
-          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <div class="head-controls">
+          <div class="lang-switch" role="group" aria-label="Idioma · Language · Idioma">
+            <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Ativar modo claro" title="Ativar modo claro">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>
+          </button>
         </div>
         <div class="head-date"><strong id="todayDate">Data de hoje</strong><span id="todayEdition">Edição de hoje · São Paulo</span></div>
       </div>
@@ -520,7 +640,7 @@ pt:{
   editionLine:'Edição de hoje · São Paulo', footEditionPrefix:'Edição de ',
   byline:'Por Redação Portal Era da IA', readerCatSuffix:'Inteligência Artificial e tecnologia', minRead:'min de leitura', readPrefix:'Ler',
   pageKicker:'Portal Era da IA · Institucional', docTitle:'Portal Era da IA — Notícias de tecnologia e inteligência artificial',
-  closeArticle:'Fechar matéria', closePage:'Fechar página', filtersLabel:'Filtrar por editoria', sectionsLabel:'Seções', tickerLabel:'Últimas chamadas', pagesNavLabel:'Páginas institucionais'
+  closeArticle:'Fechar matéria', closePage:'Fechar página', themeToLight:'Ativar modo claro', themeToDark:'Ativar modo escuro', filtersLabel:'Filtrar por editoria', sectionsLabel:'Seções', tickerLabel:'Últimas chamadas', pagesNavLabel:'Páginas institucionais'
 },
 en:{
   brandSub:'Artificial intelligence · Science · Future', navHome:'Home', navAI:'Artificial Intelligence', navScience:'Science', navMarket:'Market', navExplained:'AI Explained', navMostRead:'Most Read',
@@ -554,7 +674,7 @@ en:{
   editionLine:'Today’s edition · São Paulo', footEditionPrefix:'Edition of ',
   byline:'By Portal Era da IA Newsroom', readerCatSuffix:'Artificial intelligence and technology', minRead:'min read', readPrefix:'Read',
   pageKicker:'Portal Era da IA · Institutional', docTitle:'Portal Era da IA — Technology and artificial intelligence news',
-  closeArticle:'Close story', closePage:'Close page', filtersLabel:'Filter by section', sectionsLabel:'Sections', tickerLabel:'Latest headlines', pagesNavLabel:'Institutional pages'
+  closeArticle:'Close story', closePage:'Close page', themeToLight:'Switch to light mode', themeToDark:'Switch to dark mode', filtersLabel:'Filter by section', sectionsLabel:'Sections', tickerLabel:'Latest headlines', pagesNavLabel:'Institutional pages'
 },
 es:{
   brandSub:'Inteligencia artificial · Ciencia · Futuro', navHome:'Inicio', navAI:'Inteligencia Artificial', navScience:'Ciencia', navMarket:'Mercado', navExplained:'IA Explicada', navMostRead:'Más Leídas',
@@ -588,7 +708,7 @@ es:{
   editionLine:'Edición de hoy · São Paulo', footEditionPrefix:'Edición del ',
   byline:'Por la redacción de Portal Era da IA', readerCatSuffix:'Inteligencia artificial y tecnología', minRead:'min de lectura', readPrefix:'Leer',
   pageKicker:'Portal Era da IA · Institucional', docTitle:'Portal Era da IA — Noticias de tecnología e inteligencia artificial',
-  closeArticle:'Cerrar nota', closePage:'Cerrar página', filtersLabel:'Filtrar por sección', sectionsLabel:'Secciones', tickerLabel:'Últimos titulares', pagesNavLabel:'Páginas institucionales'
+  closeArticle:'Cerrar nota', closePage:'Cerrar página', themeToLight:'Activar modo claro', themeToDark:'Activar modo oscuro', filtersLabel:'Filtrar por sección', sectionsLabel:'Secciones', tickerLabel:'Últimos titulares', pagesNavLabel:'Páginas institucionales'
 }};
 function t(k){ var d = UI[currentLang] || UI.pt; return (d[k] !== undefined) ? d[k] : (UI.pt[k] || k); }
 var CAT_LABELS = { pt:{}, en:{'Ciência':'Science','Mercado':'Market'}, es:{'Ciência':'Ciencia'} };
@@ -1543,6 +1663,36 @@ pageOverlay.addEventListener('click', function(e){ if(e.target===pageOverlay) cl
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePage(); });
 </script>
 <script>
+/* ================= TEMA CLARO / ESCURO (Sol / Lua) ================= */
+var THEME_KEY = 'portalEraDaIA.theme';
+function currentTheme(){
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+function updateThemeButton(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  var isLight = currentTheme() === 'light';
+  var label = isLight ? t('themeToDark') : t('themeToLight');
+  btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+}
+function applyTheme(theme, save){
+  theme = (theme === 'light') ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if(meta) meta.setAttribute('content', theme);
+  if(save){
+    try{ window.localStorage.setItem(THEME_KEY, theme); }catch(e){}
+  }
+  updateThemeButton();
+}
+document.getElementById('themeToggle').addEventListener('click', function(){
+  applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
+});
+updateThemeButton();
+</script>
+<script>
 /* ================= LANGUAGE SWITCH (PT/EN/ES) + DYNAMIC DATE ================= */
 function renderDestaques(){
   document.getElementById('gridDestaques').innerHTML =
@@ -1584,6 +1734,7 @@ function setLang(lang){
   document.querySelector('.foot-nav').setAttribute('aria-label', t('pagesNavLabel'));
   document.getElementById('pageKicker').textContent = t('pageKicker');
   document.getElementById('readerClose').setAttribute('aria-label', t('closeArticle'));
+  if(typeof updateThemeButton === 'function') updateThemeButton();
   document.getElementById('pageClose').setAttribute('aria-label', t('closePage'));
   document.getElementById('newsBtn').href =
     'mailto:redacao@portaleradaia.com?subject=' + encodeURIComponent(t('newsSubject'));
