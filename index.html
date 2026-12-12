@@ -295,7 +295,40 @@
   }
   .newsletter h2{margin:0 0 8px;font-size:24px}
   .newsletter p{margin:0;color:#c9cede;font-size:15px;max-width:52ch;line-height:1.55}
-  .newsletter .btn{background:var(--stamp);color:#08130a}
+  .newsletter-copy{flex:1 1 300px;min-width:0}
+  .newsletter-form{flex:1 1 420px;max-width:560px;min-width:0}
+  .newsletter-fields{display:flex;flex-wrap:wrap;gap:10px}
+  .newsletter-fields input{
+    flex:1 1 230px;min-width:0;min-height:48px;padding:12px 16px;border-radius:10px;
+    border:1px solid rgba(233,235,244,.32);background:rgba(5,5,8,.55);color:#F2F4FA;
+    font-family:inherit;font-size:15px;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  .newsletter-fields input::placeholder{color:#B9C0D4}
+  .newsletter-fields input:focus{outline:none;border-color:#7CBC54;box-shadow:0 0 0 3px rgba(124,188,84,.35)}
+  .newsletter-fields input[aria-invalid="true"]{border-color:#FF8FA8;box-shadow:0 0 0 3px rgba(224,68,143,.30)}
+  .newsletter .btn{background:var(--stamp);color:#08130a;white-space:nowrap;justify-content:center}
+  .newsletter .btn:hover{background:#8FD07A}
+  .newsletter .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .newsletter .newsletter-feedback{
+    margin:12px 0 0;max-width:none;padding:12px 16px;border-radius:10px;
+    font-size:14.5px;font-weight:600;line-height:1.5;
+  }
+  .newsletter .newsletter-feedback[hidden]{display:none}
+  .newsletter .newsletter-feedback.is-success{
+    background:rgba(124,188,84,.16);border:1px solid rgba(124,188,84,.60);color:#D8F3C3;
+  }
+  .newsletter .newsletter-feedback.is-success::before{content:"\2713";margin-right:8px;color:#9BD97A;font-weight:800}
+  .newsletter .newsletter-feedback.is-error{
+    background:rgba(92,38,42,.55);border:1px solid rgba(255,143,168,.50);color:#FFD7DE;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (max-width:600px){
+    .newsletter{padding:24px 20px}
+    .newsletter-form{flex-basis:100%}
+    .newsletter-fields{flex-direction:column}
+    .newsletter-fields input,.newsletter-fields .btn{width:100%;flex:0 0 auto}
+  }
   footer.site-foot{position:relative;z-index:4;background:#030304;border-top:1px solid var(--line);margin-top:56px}
   .foot-inner{max-width:1180px;margin:0 auto;padding:30px 18px 10px;display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between}
   .foot-inner p{margin:0;font-size:13px;color:var(--muted);line-height:1.7;max-width:60ch}
@@ -394,7 +427,7 @@
   :root[data-theme="light"] .chip[aria-pressed="true"]{background:#0F172A;color:#FFFFFF;border-color:#0F172A}
   :root[data-theme="light"] .searchbox input{background:#FFFFFF}
   :root[data-theme="light"] .explain article{box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.05)}
-  :root[data-theme="light"] .newsletter{color:#F8FAFC;box-shadow:0 16px 36px rgba(28,10,52,.20)}
+  :root[data-theme="light"] .newsletter{color:#F8FAFC;background:linear-gradient(120deg,#1C0A34,#171B26 60%,#5C262A);box-shadow:0 16px 36px rgba(28,10,52,.20)}
   :root[data-theme="light"] .newsletter p{color:#D9DEEC}
   :root[data-theme="light"] .newsletter .btn{background:#7CBC54;color:#08130A;box-shadow:none}
   :root[data-theme="light"] .newsletter .btn:hover{background:#8FD07A}
@@ -547,11 +580,18 @@
     </section>
 
     <div class="newsletter">
-      <div>
+      <div class="newsletter-copy">
         <h2 data-i18n="newsTitle">Resumo de IA, toda manhã às 7h</h2>
-        <p data-i18n="newsText">As cinco notícias que importam, explicadas em linguagem direta, sem hype. Escreva para a redação e receba a edição de amanhã.</p>
+        <p data-i18n="newsText">As cinco notícias que importam, explicadas em linguagem direta, sem hype. Deixe seu e-mail e receba a edição de amanhã.</p>
       </div>
-      <a class="btn" id="newsBtn" href="mailto:redacao@portaleradaia.com?subject=Quero%20receber%20o%20resumo%20de%20IA" data-i18n="newsBtn">Pedir o resumo por e-mail</a>
+      <form class="newsletter-form" id="newsForm" novalidate>
+        <label class="sr-only" for="newsEmail" data-i18n="newsEmailLabel">Seu melhor e-mail</label>
+        <div class="newsletter-fields">
+          <input id="newsEmail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Seu melhor e-mail" aria-label="Seu melhor e-mail" aria-describedby="newsFeedback" />
+          <button class="btn" id="newsBtn" type="submit" data-i18n="newsBtn">Assinar resumo</button>
+        </div>
+        <p class="newsletter-feedback" id="newsFeedback" role="status" aria-live="polite" hidden></p>
+      </form>
     </div>
 
   </div>
@@ -632,8 +672,10 @@ pt:{
   ex3t:'<span>Conceito 03</span>IA no aparelho, não na nuvem',
   ex3p:'Rodar o modelo no próprio celular ou notebook reduz latência, funciona sem internet e mantém dados pessoais fora de servidores. O custo é um modelo menor — a arte está em saber quando o aparelho resolve e quando vale chamar a nuvem.',
   newsTitle:'Resumo de IA, toda manhã às 7h',
-  newsText:'As cinco notícias que importam, explicadas em linguagem direta, sem hype. Escreva para a redação e receba a edição de amanhã.',
-  newsBtn:'Pedir o resumo por e-mail', newsSubject:'Quero receber o resumo de IA',
+  newsText:'As cinco notícias que importam, explicadas em linguagem direta, sem hype. Deixe seu e-mail e receba a edição de amanhã.',
+  newsBtn:'Assinar resumo', newsEmailPh:'Seu melhor e-mail', newsEmailLabel:'Seu melhor e-mail',
+  newsSuccess:'Inscrição confirmada! Você receberá nossa próxima edição.',
+  newsError:'Confira o e-mail: ele precisa ter @ e um domínio válido (ex.: voce@exemplo.com).',
   footDesc:'Portal independente de tecnologia e inteligência artificial. Manchetes, resumos e explicações originais da redação, escritos para quem quer entender o que a IA muda na prática — no trabalho, na saúde, na ciência e no bolso.',
   footPlace:'São Paulo · Brasil', instLabel:'Institucional', pageSobre:'Sobre Nós', pagePriv:'Política de Privacidade', pageTermos:'Termos de Uso', pageContato:'Contato',
   rights:'Todos os direitos reservados.', newsroomLabel:'Redação:', contactLabel:'Contato:',
@@ -666,8 +708,10 @@ en:{
   ex3t:'<span>Concept 03</span>AI on the device, not in the cloud',
   ex3p:'Running the model on your own phone or notebook cuts latency, works offline and keeps personal data off servers. The trade-off is a smaller model — the art is knowing when the device can handle it and when it is worth calling the cloud.',
   newsTitle:'AI briefing, every morning at 7am',
-  newsText:'The five stories that matter, explained in plain language, without the hype. Write to our newsroom and get tomorrow’s edition.',
-  newsBtn:'Get the briefing by email', newsSubject:'I want to receive the AI briefing',
+  newsText:'The five stories that matter, explained in plain language, without the hype. Leave your email and get tomorrow’s edition.',
+  newsBtn:'Subscribe to the briefing', newsEmailPh:'Your best email', newsEmailLabel:'Your best email',
+  newsSuccess:'Subscription confirmed! You will receive our next edition.',
+  newsError:'Please check your email: it needs an @ and a valid domain (e.g. you@example.com).',
   footDesc:'Independent portal for technology and artificial intelligence. Original headlines, summaries and explanations from our newsroom, written for anyone who wants to understand what AI changes in practice — at work, in health, in science and in your wallet.',
   footPlace:'São Paulo · Brazil', instLabel:'Institutional', pageSobre:'About Us', pagePriv:'Privacy Policy', pageTermos:'Terms of Use', pageContato:'Contact',
   rights:'All rights reserved.', newsroomLabel:'Newsroom:', contactLabel:'Contact:',
@@ -700,8 +744,10 @@ es:{
   ex3t:'<span>Concepto 03</span>IA en el dispositivo, no en la nube',
   ex3p:'Ejecutar el modelo en el propio celular o notebook reduce la latencia, funciona sin internet y mantiene los datos personales fuera de los servidores. El costo es un modelo más pequeño: el arte está en saber cuándo el dispositivo resuelve y cuándo vale llamar a la nube.',
   newsTitle:'Resumen de IA, cada mañana a las 7h',
-  newsText:'Las cinco noticias que importan, explicadas en lenguaje directo, sin exageración. Escribe a la redacción y recibe la edición de mañana.',
-  newsBtn:'Pedir el resumen por correo', newsSubject:'Quiero recibir el resumen de IA',
+  newsText:'Las cinco noticias que importan, explicadas en lenguaje directo, sin exageración. Deja tu correo y recibe la edición de mañana.',
+  newsBtn:'Suscribirme al resumen', newsEmailPh:'Tu mejor correo', newsEmailLabel:'Tu mejor correo',
+  newsSuccess:'¡Inscripción confirmada! Recibirás nuestra próxima edición.',
+  newsError:'Revisa tu correo: necesita @ y un dominio válido (ej.: tu@ejemplo.com).',
   footDesc:'Portal independiente de tecnología e inteligencia artificial. Titulares, resúmenes y explicaciones originales de la redacción, escritos para quien quiere entender qué cambia la IA en la práctica: en el trabajo, la salud, la ciencia y el bolsillo.',
   footPlace:'São Paulo · Brasil', instLabel:'Institucional', pageSobre:'Sobre Nosotros', pagePriv:'Política de Privacidad', pageTermos:'Términos de Uso', pageContato:'Contacto',
   rights:'Todos los derechos reservados.', newsroomLabel:'Redacción:', contactLabel:'Contacto:',
@@ -1693,6 +1739,81 @@ document.getElementById('themeToggle').addEventListener('click', function(){
 updateThemeButton();
 </script>
 <script>
+/* ================= NEWSLETTER: RESUMO DE IA ÀS 7H ================= */
+var NEWS_EMAIL_KEY = 'portalEraDaIA.newsletterEmail';
+var newsFeedbackState = null; /* null | 'success' | 'error' */
+function isValidNewsEmail(email){
+  if(!email || email.length > 254) return false;
+  var parts = email.split('@');
+  if(parts.length !== 2) return false;
+  var local = parts[0], domain = parts[1];
+  if(!local || local.charAt(0) === '.' || local.charAt(local.length - 1) === '.' || local.indexOf('..') !== -1) return false;
+  if(!/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+$/.test(local)) return false;
+  var labels = domain.split('.');
+  if(labels.length < 2) return false;
+  for(var i = 0; i < labels.length; i++){
+    if(!/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(labels[i])) return false;
+  }
+  return /^[A-Za-z]{2,}$/.test(labels[labels.length - 1]);
+}
+function renderNewsFeedback(){
+  var fb = document.getElementById('newsFeedback');
+  if(!fb) return;
+  if(!newsFeedbackState){
+    fb.hidden = true;
+    fb.textContent = '';
+    fb.className = 'newsletter-feedback';
+    return;
+  }
+  fb.hidden = false;
+  fb.className = 'newsletter-feedback is-' + newsFeedbackState;
+  fb.textContent = t(newsFeedbackState === 'success' ? 'newsSuccess' : 'newsError');
+}
+function updateNewsLang(){
+  var input = document.getElementById('newsEmail');
+  if(input){
+    input.placeholder = t('newsEmailPh');
+    input.setAttribute('aria-label', t('newsEmailLabel'));
+  }
+  renderNewsFeedback();
+}
+(function(){
+  var form = document.getElementById('newsForm');
+  var input = document.getElementById('newsEmail');
+  if(!form || !input) return;
+  try{
+    var saved = window.localStorage.getItem(NEWS_EMAIL_KEY);
+    if(saved && isValidNewsEmail(saved)){
+      input.value = saved;
+      newsFeedbackState = 'success';
+    }
+  }catch(e){}
+  updateNewsLang();
+  input.addEventListener('input', function(){
+    if(newsFeedbackState){
+      newsFeedbackState = null;
+      input.removeAttribute('aria-invalid');
+      renderNewsFeedback();
+    }
+  });
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var email = input.value.trim();
+    input.value = email;
+    if(isValidNewsEmail(email)){
+      try{ window.localStorage.setItem(NEWS_EMAIL_KEY, email); }catch(e){}
+      input.removeAttribute('aria-invalid');
+      newsFeedbackState = 'success';
+    }else{
+      input.setAttribute('aria-invalid', 'true');
+      newsFeedbackState = 'error';
+    }
+    renderNewsFeedback();
+    if(newsFeedbackState === 'error') input.focus();
+  });
+})();
+</script>
+<script>
 /* ================= LANGUAGE SWITCH (PT/EN/ES) + DYNAMIC DATE ================= */
 function renderDestaques(){
   document.getElementById('gridDestaques').innerHTML =
@@ -1736,8 +1857,7 @@ function setLang(lang){
   document.getElementById('readerClose').setAttribute('aria-label', t('closeArticle'));
   if(typeof updateThemeButton === 'function') updateThemeButton();
   document.getElementById('pageClose').setAttribute('aria-label', t('closePage'));
-  document.getElementById('newsBtn').href =
-    'mailto:redacao@portaleradaia.com?subject=' + encodeURIComponent(t('newsSubject'));
+  if(typeof updateNewsLang === 'function') updateNewsLang();
   updateDate();
   renderDestaques();
   renderGrid();
