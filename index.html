@@ -1818,6 +1818,13 @@ updateThemeButton();
 /* ================= NEWSLETTER: RESUMO DE IA ÀS 7H ================= */
 var NEWS_EMAIL_KEY = 'portalEraDaIA.newsletterEmail';
 var newsFeedbackState = null; /* null | 'success' | 'error' */
+var newsFeedbackTimer = null;
+function clearNewsFeedbackTimer(){
+  if(newsFeedbackTimer){
+    window.clearTimeout(newsFeedbackTimer);
+    newsFeedbackTimer = null;
+  }
+}
 function isValidNewsEmail(email){
   if(!email || email.length > 254) return false;
   var parts = email.split('@');
@@ -1857,16 +1864,21 @@ function updateNewsLang(){
   var form = document.getElementById('newsForm');
   var input = document.getElementById('newsEmail');
   if(!form || !input) return;
-  try{
-    var saved = window.localStorage.getItem(NEWS_EMAIL_KEY);
-    if(saved && isValidNewsEmail(saved)){
-      input.value = saved;
-      newsFeedbackState = 'success';
-    }
-  }catch(e){}
+  /* Ao abrir/recarregar: campo limpo e nenhum aviso — a confirmação
+     só aparece no clique em "Assinar resumo", nunca restaurada. */
+  function resetNewsForm(){
+    clearNewsFeedbackTimer();
+    newsFeedbackState = null;
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    renderNewsFeedback();
+  }
+  resetNewsForm();
   updateNewsLang();
+  window.addEventListener('pageshow', resetNewsForm);
   input.addEventListener('input', function(){
     if(newsFeedbackState){
+      clearNewsFeedbackTimer();
       newsFeedbackState = null;
       input.removeAttribute('aria-invalid');
       renderNewsFeedback();
@@ -1884,7 +1896,15 @@ function updateNewsLang(){
       input.setAttribute('aria-invalid', 'true');
       newsFeedbackState = 'error';
     }
+    clearNewsFeedbackTimer();
     renderNewsFeedback();
+    if(newsFeedbackState === 'success'){
+      newsFeedbackTimer = window.setTimeout(function(){
+        newsFeedbackTimer = null;
+        newsFeedbackState = null;
+        renderNewsFeedback();
+      }, 6000);
+    }
     if(newsFeedbackState === 'error') input.focus();
   });
 })();
