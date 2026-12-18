@@ -394,6 +394,7 @@
   .reader-panel h2{margin:12px 0 10px;font-size:clamp(24px,4vw,34px);line-height:1.15}
   .reader-panel .rmeta{font-family:"Courier New",Courier,monospace;font-size:12px;color:var(--muted);margin-bottom:18px}
   .reader-panel .rbody p{font-size:16px;line-height:1.75;color:#d6dae8;margin:0 0 16px}
+  .reader-panel .rbody a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
   .reader-close{
     float:right;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);
     background:transparent;color:var(--paper);font-size:20px;cursor:pointer;line-height:1;
@@ -513,22 +514,22 @@
 <div class="ticker" aria-label="Últimas chamadas">
   <div class="ticker-tag"><span class="dot"></span><span data-i18n="tickerTag">Agora</span></div>
   <div class="ticker-track"><div class="ticker-move" id="tickerMove">
-    <span data-i18n-html="tick1"><b>Lyria 4</b> do Google edita a música por pedaços e traduz o refrão para português — US$ 0,10 por pedido na API</span>
-    <span data-i18n-html="tick2"><b>GPT-6.3 Astra</b> ouve, assiste a vídeo e trabalha por mais de um dia — OpenAI precisa que ele convença</span>
-    <span data-i18n-html="tick3"><b>Chips dedicados</b> levam modelos grandes para dentro do notebook</span>
-    <span data-i18n-html="tick4"><b>Brasil</b> avança na discussão de regras para sistemas de alto risco</span>
-    <span data-i18n-html="tick5"><b>Saúde</b> triagem com IA reduz fila de exames em hospitais piloto</span>
+    <span data-i18n-html="tick1"><b>Muse Video 2</b> cria clipes de 30 segundos com som e passou o Google no ranking Arena</span>
+    <span data-i18n-html="tick2"><b>Lyria 4</b> do Google edita a música por pedaços e traduz o refrão para português — US$ 0,10 por pedido na API</span>
+    <span data-i18n-html="tick3"><b>GPT-6.3 Astra</b> ouve, assiste a vídeo e trabalha por mais de um dia — OpenAI precisa que ele convença</span>
+    <span data-i18n-html="tick4"><b>Chips dedicados</b> levam modelos grandes para dentro do notebook</span>
+    <span data-i18n-html="tick5"><b>Brasil</b> avança na discussão de regras para sistemas de alto risco</span>
   </div></div>
 </div>
 
 <!-- HERO / DESTAQUE PRINCIPAL -->
 <section class="hero" id="inicio">
   <div class="hero-card">
-    <span class="kicker" data-i18n="heroKicker">Destaque · Música e IA</span>
-    <h1 data-i18n-html="heroTitle">Você canta no chuveiro, o Google monta a banda: o Lyria 4 <span class="hl">edita a música por pedaços</span> — e traduz o refrão para português</h1>
-    <p class="lede" data-i18n="heroLede">O Google tentou encerrar essa loteria na terça-feira, 15 de dezembro, com o Lyria 4, seu novo modelo de música. A ideia central é simples de explicar e muda o fluxo inteiro: antes de gerar qualquer som, o modelo desenha o plano da canção.</p>
-    <div class="hero-meta"><span data-i18n="heroAuthor">Por Redação Portal Era da IA</span><span id="heroDate">16 dez 2026 · 08h00</span><span data-i18n="heroRead">Leitura de 6 min</span></div>
-    <button class="btn" data-open="lyria-4-google" data-i18n="heroBtnRead">Ler a matéria →</button>
+    <span class="kicker" data-i18n="heroKicker">Destaque · Vídeo e imagem com IA</span>
+    <h1 data-i18n-html="heroTitle">A Meta quer fazer o seu próximo anúncio: o Muse Video 2 cria clipes de <span class="hl">30 segundos com som</span> — e passou o Google no ranking</h1>
+    <p class="lede" data-i18n="heroLede">Na quarta-feira, 16 de dezembro, a Meta apresentou o Muse Video 2 e o Muse Image 2, seus novos modelos para criar e editar vídeo e imagem, e espalhou os dois pelo Muse, pelo Instagram, pelo Edits, pelo WhatsApp e pelo Messenger. Para quem vende pela internet, a mensagem é direta: a foto do produto que já está no catálogo pode virar um comercial curto sem equipe de filmagem.</p>
+    <div class="hero-meta"><span data-i18n="heroAuthor">Por Redação Portal Era da IA</span><span id="heroDate">18 dez 2026 · 08h00</span><span data-i18n="heroRead">Leitura de 6 min</span></div>
+    <button class="btn" data-open="muse-video-2-meta" data-i18n="heroBtnRead">Ler a matéria →</button>
     <a class="btn ghost" href="#noticias" data-i18n="heroBtnAll">Ver todas as notícias</a>
   </div>
 </section>
@@ -660,14 +661,14 @@ var UI = {
 pt:{
   brandSub:'Inteligência artificial · Ciência · Futuro', navHome:'Início', navAI:'Inteligência Artificial', navScience:'Ciência', navMarket:'Mercado', navExplained:'IA Explicada', navMostRead:'Mais Lidas',
   tickerTag:'Agora',
-  tick1:"<b>Lyria 4</b> do Google edita a música por pedaços e traduz o refrão para português — US$ 0,10 por pedido na API",
-  tick2:"<b>GPT-6.3 Astra</b> ouve, assiste a vídeo e trabalha por mais de um dia — OpenAI precisa que ele convença",
-  tick3:'<b>Chips dedicados</b> levam modelos grandes para dentro do notebook',
-  tick4:'<b>Brasil</b> avança na discussão de regras para sistemas de alto risco',
-  tick5:'<b>Saúde</b> triagem com IA reduz fila de exames em hospitais piloto',
-  heroKicker:"Destaque · Música e IA",
-  heroTitle:"Você canta no chuveiro, o Google monta a banda: o Lyria 4 <span class=\"hl\">edita a música por pedaços</span> — e traduz o refrão para português",
-  heroLede:"O Google tentou encerrar essa loteria na terça-feira, 15 de dezembro, com o Lyria 4, seu novo modelo de música. A ideia central é simples de explicar e muda o fluxo inteiro: antes de gerar qualquer som, o modelo desenha o plano da canção.",
+  tick1:"<b>Muse Video 2</b> cria clipes de 30 segundos com som e passou o Google no ranking Arena",
+  tick2:"<b>Lyria 4</b> do Google edita a música por pedaços e traduz o refrão para português — US$ 0,10 por pedido na API",
+  tick3:"<b>GPT-6.3 Astra</b> ouve, assiste a vídeo e trabalha por mais de um dia — OpenAI precisa que ele convença",
+  tick4:'<b>Chips dedicados</b> levam modelos grandes para dentro do notebook',
+  tick5:'<b>Brasil</b> avança na discussão de regras para sistemas de alto risco',
+  heroKicker:"Destaque · Vídeo e imagem com IA",
+  heroTitle:"A Meta quer fazer o seu próximo anúncio: o Muse Video 2 cria clipes de <span class=\"hl\">30 segundos com som</span> — e passou o Google no ranking",
+  heroLede:"Na quarta-feira, 16 de dezembro, a Meta apresentou o Muse Video 2 e o Muse Image 2, seus novos modelos para criar e editar vídeo e imagem, e espalhou os dois pelo Muse, pelo Instagram, pelo Edits, pelo WhatsApp e pelo Messenger. Para quem vende pela internet, a mensagem é direta: a foto do produto que já está no catálogo pode virar um comercial curto sem equipe de filmagem.",
   heroAuthor:'Por Redação Portal Era da IA', heroRead:'Leitura de 6 min', heroBtnRead:'Ler a matéria →', heroBtnAll:'Ver todas as notícias',
   headHighlights:'<span class="bar">/</span> Destaques do dia', headHighlightsSub:'Selecionadas pela redação',
   headLatest:'<span class="bar">/</span> Últimas notícias', headLatestSub:'Filtre por editoria ou busque um tema',
@@ -696,14 +697,14 @@ pt:{
 en:{
   brandSub:'Artificial intelligence · Science · Future', navHome:'Home', navAI:'Artificial Intelligence', navScience:'Science', navMarket:'Market', navExplained:'AI Explained', navMostRead:'Most Read',
   tickerTag:'Now',
-  tick1:"<b>Google’s Lyria 4</b> edits music piece by piece and translates the chorus — $0.10 per request on the API",
-  tick2:"<b>GPT-6.3 Astra</b> listens, watches video and can work for more than a day — OpenAI needs it to land",
-  tick3:'<b>Dedicated chips</b> bring large models inside the notebook',
-  tick4:'<b>Brazil</b> moves forward in the debate on rules for high-risk systems',
-  tick5:'<b>Health</b> AI triage shortens exam queues in pilot hospitals',
-  heroKicker:"Featured · Music & AI",
-  heroTitle:"Hum it in the shower, Google builds the band: Lyria 4 <span class=\"hl\">edits music piece by piece</span> — and translates the chorus",
-  heroLede:"Google tried to end that lottery on Tuesday, December 15, with Lyria 4, its newest music model. The core idea is easy to explain and changes the whole workflow: before generating any sound, the model draws up a plan for the song.",
+  tick1:"<b>Muse Video 2</b> shoots 30-second clips with sound — and passed Google in the Arena rankings",
+  tick2:"<b>Google’s Lyria 4</b> edits music piece by piece and translates the chorus — $0.10 per request on the API",
+  tick3:"<b>GPT-6.3 Astra</b> listens, watches video and can work for more than a day — OpenAI needs it to land",
+  tick4:'<b>Dedicated chips</b> bring large models inside the notebook',
+  tick5:'<b>Brazil</b> moves forward in the debate on rules for high-risk systems',
+  heroKicker:"Featured · AI video and images",
+  heroTitle:"Meta wants to make your next ad: Muse Video 2 shoots <span class=\"hl\">30-second clips with sound</span> — and passed Google in the rankings",
+  heroLede:"On Wednesday, December 16, Meta introduced Muse Video 2 and Muse Image 2, its new models for creating and editing video and images, and spread them across Muse, Instagram, Edits, WhatsApp and Messenger. For anyone who sells online, the pitch is direct: the product photo already sitting in your catalog can become a short commercial with no film crew.",
   heroAuthor:'By Portal Era da IA Newsroom', heroRead:'6 min read', heroBtnRead:'Read the story →', heroBtnAll:'See all the news',
   headHighlights:'<span class="bar">/</span> Highlights of the day', headHighlightsSub:'Selected by our newsroom',
   headLatest:'<span class="bar">/</span> Latest news', headLatestSub:'Filter by section or search a topic',
@@ -732,14 +733,14 @@ en:{
 es:{
   brandSub:'Inteligencia artificial · Ciencia · Futuro', navHome:'Inicio', navAI:'Inteligencia Artificial', navScience:'Ciencia', navMarket:'Mercado', navExplained:'IA Explicada', navMostRead:'Más Leídas',
   tickerTag:'Ahora',
-  tick1:"<b>Lyria 4</b> de Google edita la música por partes y traduce el estribillo al español: US$ 0,10 por pedido en la API",
-  tick2:"<b>GPT-6.3 Astra</b> escucha, mira video y trabaja más de un día seguido — OpenAI necesita que convenza",
-  tick3:'<b>Chips dedicados</b> llevan modelos grandes dentro de la notebook',
-  tick4:'<b>Brasil</b> avanza en el debate de reglas para sistemas de alto riesgo',
-  tick5:'<b>Salud</b> el triaje con IA reduce la fila de exámenes en hospitales piloto',
-  heroKicker:"Destacado · Música e IA",
-  heroTitle:"Tú cantas en la ducha y Google arma la banda: Lyria 4 <span class=\"hl\">edita la música por partes</span> — y traduce el estribillo al español",
-  heroLede:"Google intentó cerrar esa lotería el martes 15 de diciembre con Lyria 4, su nuevo modelo de música. La idea central es fácil de explicar y cambia todo el flujo: antes de generar cualquier sonido, el modelo dibuja el plan de la canción.",
+  tick1:"<b>Muse Video 2</b> crea clips de 30 segundos con sonido y superó a Google en el ranking Arena",
+  tick2:"<b>Lyria 4</b> de Google edita la música por partes y traduce el estribillo al español: US$ 0,10 por pedido en la API",
+  tick3:"<b>GPT-6.3 Astra</b> escucha, mira video y trabaja más de un día seguido — OpenAI necesita que convenza",
+  tick4:'<b>Chips dedicados</b> llevan modelos grandes dentro de la notebook',
+  tick5:'<b>Brasil</b> avanza en el debate de reglas para sistemas de alto riesgo',
+  heroKicker:"Destacado · Video e imagen con IA",
+  heroTitle:"Meta quiere hacer tu próximo anuncio: Muse Video 2 crea clips de <span class=\"hl\">30 segundos con sonido</span> — y superó a Google en el ranking",
+  heroLede:"El miércoles 16 de diciembre, Meta presentó Muse Video 2 y Muse Image 2, sus nuevos modelos para crear y editar video e imágenes, y los repartió por Muse, Instagram, Edits, WhatsApp y Messenger. Para quien vende por internet, el mensaje es directo: la foto del producto que ya está en el catálogo puede convertirse en un comercial corto sin equipo de filmación.",
   heroAuthor:'Por la redacción de Portal Era da IA', heroRead:'Lectura de 6 min', heroBtnRead:'Leer la nota →', heroBtnAll:'Ver todas las noticias',
   headHighlights:'<span class="bar">/</span> Destacados del día', headHighlightsSub:'Seleccionadas por la redacción',
   headLatest:'<span class="bar">/</span> Últimas noticias', headLatestSub:'Filtra por sección o busca un tema',
@@ -769,6 +770,35 @@ function t(k){ var d = UI[currentLang] || UI.pt; return (d[k] !== undefined) ? d
 var CAT_LABELS = { pt:{}, en:{'Ciência':'Science','Mercado':'Market'}, es:{'Ciência':'Ciencia'} };
 function catLabel(c){ var m = CAT_LABELS[currentLang] || {}; return m[c] || c; }
 var ART_EN = {
+  'muse-video-2-meta': {
+    title:"Meta wants to make your next ad: Muse Video 2 shoots 30-second clips with sound — and passed Google in the rankings",
+    sum:"On Wednesday, December 16, Meta introduced Muse Video 2 and Muse Image 2, its new models for creating and editing video and images, and spread them across Muse, Instagram, Edits, WhatsApp and Messenger. For anyone who sells online, the pitch is direct: the product photo already sitting in your catalog can become a short commercial with no film crew.",
+    body:[
+      "Meta no longer wants only to show your ad on Instagram. Now it wants to produce the ad too. On Wednesday, December 16, the company introduced Muse Video 2 and Muse Image 2, its new models for creating and editing video and images, and spread them across Muse, Instagram, Edits, WhatsApp and Messenger. For anyone who sells online, the pitch is direct: the product photo already sitting in your catalog can become a short commercial with no film crew.",
+      "Muse Video 2 generates individual clips of up to 30 seconds — roughly the length of a traditional TV commercial — with audio synchronized to what happens on screen: dialogue, music and sound effects are born together with the picture, according to Meta and VentureBeat. If the story needs more time, Muse breaks a single request into multiple scenes, generates the clips and assembles the sequence. You can also extend an existing clip, with the model carrying forward motion, lighting and audio, and hand it an image or video reference to keep the same characters and style in the next scene. When editing, you pick a specific frame and ask for the change at that moment — warmer light here, a wide shot there.",
+      "The quiet partner in this story is Muse Image 2. It creates and edits portraits, products, posters, places and illustrations with improved realism, inside Muse and Meta AI. It is the model showing up in WhatsApp, Messenger and Instagram Direct, improving image creation and editing inside the Meta AI chat. On Instagram, photos become short styled videos for Stories; in Edits, the models unlock new effects. For advertisers, Meta says Image 2 will generate images in Advantage+ creative and Video 2 will generate video in Ads Creative Studio. In other words, the company that sells the ad slot now also sells — or bundles — the production of the ad itself.",
+      "The number that drew attention outside Meta came from Arena, the platform where people compare outputs side by side and vote for their favorite. On December 16, Muse Video 2 placed first in all three video categories: text-to-video, with 1,595 points against 1,539 for Google's Gemini Omni 1.2 Flash; image-to-video, with 1,580 against 1,508; and video editing, with 1,451, 27 points ahead of Alibaba's Wan 3.0, according to VentureBeat. The previous Muse Video, previewed in July, sits only 12th in text-to-video. Muse Image 2 is more modest: seventh in text-to-image, with 1,368 points, behind OpenAI's GPT-Image-2.5 Sunburst at 1,428 and one place ahead of Google's Nano Banana 3.",
+      "A preference ranking, however, is not a fidelity certificate. VentureBeat makes the right point with one of Meta's own demos: swapping a woman's coat on a rainy street while keeping her gesture, the camera and the soundtrack is impressive, but for a retailer what matters is whether the coat in the video is exactly the coat the customer receives in the mail — cut, buttons and drape included. A beautiful clip of the wrong product is still a useless clip, or worse, a returns problem.",
+      "On the developer API, the math is easy to do and easy to underestimate. Video costs $0.08 per generated second at 720p: a 10-second clip runs $0.80 and a 30-second clip $2.40. Images cost $0.01 each: a thousand images, $10. The catch is revision: footage you send back to edit or extend is also billed at $0.08 per second. VentureBeat worked through a retailer with 100 products: ten preliminary stills per item cost $10; five 10-second clips per product add $400; a single revision round across all 500 clips adds $800. Total: $1,210 before art direction, human review and media spend. Still cheap for 500 usable videos — but the price of the commercial is not $2.40, it is the price of every attempt until the commercial is good.",
+      "Head to head, Google is still slightly cheaper per second: about $0.07 for Gemini Omni 1.2 Flash at 720p, according to VentureBeat, but capped at 15 seconds per generation, with upscaling billed extra. Meta's edge is generating twice the length in one go and accepting reference recordings to guide a performance. On images, the edge is price: $0.01 per image against $0.0336 for Nano Banana 3 at standard 1K output, though Google delivers much larger images and Meta tops out around 4.6 megapixels.",
+      "There are limits the festive announcement does not highlight. Through the API, clips run 4 to 30 seconds in six shapes, from vertical 9:16 to ultrawide 21:9, accepting up to 20 stills, five videos and five audio samples as references. Muse Video 2 is excluded from the zero-data-retention option — Meta stores the submitted material and the finished video so customers can retrieve the result — while Image 2 can qualify for eligible customers. The video API is also blocked for developers in Illinois and Texas, and neither model comes with downloadable weights to run on your own machines. Meta says it claims no copyright over API outputs, but using a person's voice or face as a reference still requires their authorization. And everything born in Muse or Meta AI carries Content Seal, an invisible watermark that helps Meta's apps identify it as AI-made.",
+      "TechCrunch summed up the other side with irony: with creation this easy and sharing built straight into Meta's networks, brace for a flood of low-quality AI content over the holidays. That is the real risk of driving production costs to nearly zero: the bottleneck stops being making the video and becomes having something worth a viewer's 30 seconds. Meta also announced no price or limits for ordinary app users at launch, and no country list — so the honest path is to test what actually shows up in your Instagram, Edits and WhatsApp, without building a budget on a promise.",
+      "<strong>What changes in practice</strong>",
+      "• <strong>Start from the product photo, not the prompt.</strong> The category where Muse Video 2 opened its widest lead over Google was image-to-video (72 points). Anyone with a photographed catalog already has the raw material.",
+      "• <strong>Approve the look while it is still an image.</strong> At $0.01 per image, you can generate dozens of opening-frame variations for the price of a few seconds of video. Lock character, setting and product in the still; animate only after that.",
+      "• <strong>Test short before producing long.</strong> A 10-second clip costs $0.80 on the API. Use short tests to validate character and product, and generate the full 30 seconds only once the scene is approved.",
+      "• <strong>Add revisions to the bill.</strong> Editing or extending bills the submitted seconds and the generated ones again. The real cost is every round until approval — plan for two or three revisions per piece, not one.",
+      "• <strong>Check the product frame by frame.</strong> Rankings measure preference, not fidelity. Compare color, logo, packaging text, buttons and proportions against the real photo before advertising; a pretty video of the wrong product earns clicks and returns.",
+      "• <strong>Do not upload a face or voice without authorization.</strong> Meta claims no rights over API output, but the likeness rights of whoever appears remain theirs. And disclose AI use where the platform requires it: the Content Seal mark will be there.",
+      "• <strong>Be careful with unannounced products.</strong> Video has no zero-data-retention option on the API. Treat confidential material the way you would with any outside vendor.",
+      "<strong>What to watch</strong>",
+      "• When the features actually reach accounts in each country on Instagram, Edits and WhatsApp — and with what free or paid limits for ordinary users.",
+      "• Whether the Arena lead holds as vote counts grow, and how Google responds on price and duration.",
+      "• Product fidelity in real retailer clips: that is where the model proves it can sell, not just impress.",
+      "• How Meta labels AI-generated ads in Advantage+ and Ads Creative Studio, and what that changes for advertisers.",
+      "• The flood TechCrunch predicts: if everyone can make the ad, the edge goes back to idea, offer and trust — not production.",
+      "Sources cross-checked for this story: <a href=\"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/\" target=\"_blank\" rel=\"noopener\">Meta (official announcement, December 16, 2026)</a>, <a href=\"https://venturebeat.com/ai/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40\" target=\"_blank\" rel=\"noopener\">VentureBeat (December 17, 2026)</a> and <a href=\"https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/\" target=\"_blank\" rel=\"noopener\">TechCrunch (December 17, 2026)</a>. Original reporting by Portal Era da IA — not a literal translation of any foreign article."
+    ]},
   'lyria-4-google': {
     title:"Hum it in the shower, Google builds the band: Lyria 4 edits music piece by piece — and translates the chorus",
     sum:"Google tried to end that lottery on Tuesday, December 15, with Lyria 4, its newest music model. The core idea is easy to explain and changes the whole workflow: before generating any sound, the model draws up a plan for the song.",
@@ -985,6 +1015,35 @@ var ART_EN = {
       'Privacy deserves a note: processing can happen on the paired device, and manufacturers recommend telling the other person that the conversation is being translated by AI. New technology, etiquette under construction.'
     ]}
 }; var ART_ES = {
+  'muse-video-2-meta': {
+    title:"Meta quiere hacer tu próximo anuncio: Muse Video 2 crea clips de 30 segundos con sonido — y superó a Google en el ranking",
+    sum:"El miércoles 16 de diciembre, Meta presentó Muse Video 2 y Muse Image 2, sus nuevos modelos para crear y editar video e imágenes, y los repartió por Muse, Instagram, Edits, WhatsApp y Messenger. Para quien vende por internet, el mensaje es directo: la foto del producto que ya está en el catálogo puede convertirse en un comercial corto sin equipo de filmación.",
+    body:[
+      "Meta ya no quiere solo mostrar tu anuncio en Instagram. Ahora también quiere producirlo. El miércoles 16 de diciembre, la empresa presentó Muse Video 2 y Muse Image 2, sus nuevos modelos para crear y editar video e imágenes, y los repartió por Muse, Instagram, Edits, WhatsApp y Messenger. Para quien vende por internet, el mensaje es directo: la foto del producto que ya está en el catálogo puede convertirse en un comercial corto sin equipo de filmación.",
+      "Muse Video 2 genera clips individuales de hasta 30 segundos — más o menos la duración de un comercial de televisión tradicional — con audio sincronizado con lo que pasa en pantalla: diálogo, música y efectos de sonido nacen junto con la imagen, según Meta y VentureBeat. Si la historia pide más tiempo, Muse divide un solo pedido en varias escenas, genera los clips y monta la secuencia. También puedes extender un clip existente, con el modelo continuando movimiento, iluminación y audio, y entregarle una imagen o un video de referencia para mantener los mismos personajes y el mismo estilo en la escena siguiente. Al editar, eliges un cuadro concreto y pides el cambio en ese instante: luz más cálida aquí, plano general allá.",
+      "El socio silencioso de esta historia es Muse Image 2. Crea y edita retratos, productos, pósteres, lugares e ilustraciones con un realismo mejorado, dentro de Muse y Meta AI. Es el modelo que aparece en WhatsApp, Messenger y el Direct de Instagram, mejorando la creación y edición de imágenes dentro del chat con Meta AI. En Instagram, las fotos se convierten en videos cortos con estilo para las Stories; en Edits, los modelos desbloquean nuevos efectos. Para anunciantes, Meta dice que Image 2 generará imágenes en Advantage+ y Video 2 generará video en Ads Creative Studio. Es decir: la misma empresa que vende el espacio del anuncio pasa a vender — o incluir — la producción de la pieza.",
+      "El número que llamó la atención fuera de Meta vino del ranking Arena, la plataforma donde la gente compara resultados lado a lado y vota por su favorito. El 16 de diciembre, Muse Video 2 quedó primero en las tres categorías de video: texto a video, con 1.595 puntos contra 1.539 del Gemini Omni 1.2 Flash de Google; imagen a video, con 1.580 contra 1.508; y edición de video, con 1.451, 27 puntos por delante del Wan 3.0 de Alibaba, según VentureBeat. La generación anterior de Muse Video, mostrada en vista previa en julio, está apenas en el puesto 12 en texto a video. Muse Image 2 es más modesto: séptimo en texto a imagen, con 1.368 puntos, detrás del GPT-Image-2.5 Sunburst de OpenAI, con 1.428, y un lugar por delante del Nano Banana 3 de Google.",
+      "Un ranking de preferencias, sin embargo, no es un certificado de fidelidad. VentureBeat hace la advertencia correcta con un ejemplo de la propia Meta: cambiar el abrigo de una mujer en una calle lluviosa manteniendo el gesto, la cámara y la banda sonora es impresionante, pero para una tienda lo que importa es si el abrigo del video es exactamente el que el cliente recibirá por correo, corte, botones y caída incluidos. Un clip bonito del producto equivocado sigue siendo un clip inútil, o peor, un problema de devoluciones.",
+      "En la API para desarrolladores, la cuenta es fácil de hacer y fácil de subestimar. El video cuesta US$ 0,08 por segundo generado en 720p: un clip de 10 segundos sale por US$ 0,80 y uno de 30 segundos, por US$ 2,40. La imagen cuesta US$ 0,01: mil imágenes, US$ 10. El detalle está en la revisión: el video que envías de vuelta para editar o extender también se cobra a US$ 0,08 por segundo. VentureBeat armó el escenario de una tienda con 100 productos: diez imágenes preliminares por artículo cuestan US$ 10; cinco clips de 10 segundos por producto suman US$ 400; una sola ronda de revisión en los 500 clips añade US$ 800. Total: US$ 1.210 antes de dirección de arte, revisión humana y pauta. Sigue siendo barato para 500 videos aprovechables, pero el precio del comercial no es US$ 2,40: es el precio de todos los intentos hasta que el comercial quede bien.",
+      "En la comparación directa, Google sigue siendo un poco más barato por segundo: unos US$ 0,07 en Gemini Omni 1.2 Flash a 720p, según VentureBeat, pero con un techo de 15 segundos por generación y costo extra por ampliar la resolución. La ventaja de Meta es generar el doble de duración de una vez y aceptar grabaciones de referencia para guiar la actuación. En imagen, la ventaja es el precio: US$ 0,01 por imagen contra US$ 0,0336 del Nano Banana 3 en salida estándar de 1K, aunque Google entrega imágenes mucho más grandes y Meta se detiene en unos 4,6 megapíxeles.",
+      "Hay límites que el anuncio festivo no destaca. Por la API, los clips van de 4 a 30 segundos en seis formatos, del vertical 9:16 al ultrawide 21:9, aceptando hasta 20 imágenes, cinco videos y cinco muestras de audio como referencia. Muse Video 2 no entra en la opción de retención cero de datos — Meta guarda el material enviado y el video final para que el cliente recupere el resultado —, mientras Image 2 sí puede entrar para clientes calificados. La API de video también está bloqueada para desarrolladores en Illinois y Texas, y ninguno de los dos modelos tiene pesos descargables para correr en computadoras propias. Meta afirma no reclamar derechos de autor sobre lo que sale de la API, pero usar la voz o el rostro de una persona como referencia sigue exigiendo su autorización. Y todo lo que nace en Muse o Meta AI lleva Content Seal, una marca de agua invisible que ayuda a las aplicaciones de Meta a identificarlo como hecho con IA.",
+      "TechCrunch resumió el otro lado con ironía: con una creación tan fácil y el compartir directo a las redes de Meta, prepárate para una avalancha de contenido de IA de baja calidad en las fiestas. Es el riesgo real de bajar el costo de producción a casi cero: el cuello de botella deja de ser hacer el video y pasa a ser tener algo que valga los 30 segundos de quien mira. Meta tampoco anunció, en el lanzamiento, precio ni límites para el usuario común en la aplicación, ni una lista de países: el camino honesto es probar lo que ya aparezca en tu Instagram, en Edits y en WhatsApp, sin armar un presupuesto sobre una promesa.",
+      "<strong>Qué cambia en la práctica</strong>",
+      "• <strong>Empieza por la foto del producto, no por el texto.</strong> La categoría donde Muse Video 2 abrió su mayor ventaja sobre Google fue imagen a video (72 puntos). Quien ya tiene el catálogo fotografiado tiene la materia prima lista.",
+      "• <strong>Aprueba el visual todavía en imagen.</strong> A US$ 0,01 por imagen, puedes generar decenas de variaciones del cuadro inicial por el precio de unos pocos segundos de video. Decide personaje, escenario y producto en la foto; anima recién después.",
+      "• <strong>Prueba corto antes de producir largo.</strong> Un clip de 10 segundos cuesta US$ 0,80 en la API. Usa pruebas cortas para validar personaje y producto, y genera los 30 segundos solo cuando la escena esté aprobada.",
+      "• <strong>Suma la revisión a la cuenta.</strong> Editar o extender cobra de nuevo el segundo enviado y el generado. El costo real es el de todas las rondas hasta aprobar: planea dos o tres revisiones por pieza, no una.",
+      "• <strong>Revisa el producto cuadro por cuadro.</strong> El ranking mide preferencia, no fidelidad. Compara color, logo, texto del empaque, botones y proporciones con la foto real antes de anunciar; un video bonito del producto equivocado genera clics y devoluciones.",
+      "• <strong>No subas un rostro ni una voz sin autorización.</strong> Meta no reclama el resultado de la API, pero el derecho de imagen de quien aparece sigue siendo de la persona. Y declara el uso de IA donde la plataforma lo pida: la marca Content Seal estará ahí.",
+      "• <strong>Cuidado con productos no lanzados.</strong> El video no tiene retención cero de datos en la API. Trata el material confidencial como lo harías con cualquier proveedor externo.",
+      "<strong>Qué vigilar</strong>",
+      "• Cuándo llegan de verdad los recursos a las cuentas de cada país en Instagram, Edits y WhatsApp, y con qué límites gratuitos o pagos para el usuario común.",
+      "• Si el liderazgo en Arena se mantiene cuando crezca el número de votos, y cómo responde Google en precio y duración.",
+      "• La fidelidad del producto en clips reales de tiendas: ahí el modelo prueba si sirve para vender, y no solo para impresionar.",
+      "• Cómo etiqueta Meta los anuncios generados con IA en Advantage+ y Ads Creative Studio, y qué cambia eso para quien anuncia.",
+      "• La avalancha que prevé TechCrunch: si todos pueden hacer el anuncio, la diferencia vuelve a ser la idea, la oferta y la confianza, no la producción.",
+      "Fuentes cruzadas en esta nota: <a href=\"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/\" target=\"_blank\" rel=\"noopener\">Meta (anuncio oficial, 16 de diciembre de 2026)</a>, <a href=\"https://venturebeat.com/ai/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40\" target=\"_blank\" rel=\"noopener\">VentureBeat (17 de diciembre de 2026)</a> y <a href=\"https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/\" target=\"_blank\" rel=\"noopener\">TechCrunch (17 de diciembre de 2026)</a>. Texto original de Portal Era da IA: no es traducción literal de ninguna nota extranjera."
+    ]},
   'lyria-4-google': {
     title:"Tú cantas en la ducha y Google arma la banda: Lyria 4 edita la música por partes — y traduce el estribillo al español",
     sum:"Google intentó cerrar esa lotería el martes 15 de diciembre con Lyria 4, su nuevo modelo de música. La idea central es fácil de explicar y cambia todo el flujo: antes de generar cualquier sonido, el modelo dibuja el plan de la canción.",
@@ -1427,6 +1486,36 @@ function thumbSVG(t, glyph){
 }
 
 var ARTICLES = [
+  { id:'muse-video-2-meta', cat:'IA', tone:'magenta', glyph:'V2', featured:true,
+    title:"A Meta quer fazer o seu próximo anúncio: o Muse Video 2 cria clipes de 30 segundos com som — e passou o Google no ranking",
+    sum:"Na quarta-feira, 16 de dezembro, a Meta apresentou o Muse Video 2 e o Muse Image 2, seus novos modelos para criar e editar vídeo e imagem, e espalhou os dois pelo Muse, pelo Instagram, pelo Edits, pelo WhatsApp e pelo Messenger. Para quem vende pela internet, a mensagem é direta: a foto do produto que já está no catálogo pode virar um comercial curto sem equipe de filmagem.",
+    date:'18 dez 2026 · 08h00', mins:6,
+    body:[
+      "A Meta não quer só mostrar o seu anúncio no Instagram. Agora ela quer produzir o anúncio também. Na quarta-feira, 16 de dezembro, a empresa apresentou o Muse Video 2 e o Muse Image 2, seus novos modelos para criar e editar vídeo e imagem, e espalhou os dois pelo Muse, pelo Instagram, pelo Edits, pelo WhatsApp e pelo Messenger. Para quem vende pela internet, a mensagem é direta: a foto do produto que já está no catálogo pode virar um comercial curto sem equipe de filmagem.",
+      "O Muse Video 2 gera clipes individuais de até 30 segundos — mais ou menos a duração de um comercial de TV tradicional — com áudio sincronizado com o que acontece na tela: diálogo, música e efeitos sonoros nascem junto com a imagem, segundo a Meta e a VentureBeat. Se a história pede mais tempo, o Muse quebra um único pedido em várias cenas, gera os clipes e monta a sequência. Também dá para estender um clipe existente, com o modelo continuando movimento, iluminação e áudio, e entregar uma imagem ou um vídeo de referência para manter os mesmos personagens e o mesmo estilo na cena seguinte. Na edição, o usuário escolhe um quadro específico e pede a mudança naquele instante — deixar a luz mais quente aqui, abrir para um plano geral ali.",
+      "O parceiro silencioso dessa história é o Muse Image 2. Ele cria e edita retratos, produtos, pôsteres, lugares e ilustrações com realismo melhorado, dentro do Muse e do Meta AI. É ele que aparece no WhatsApp, no Messenger e no Direct do Instagram, melhorando a criação e a edição de imagens dentro da conversa com o Meta AI. No Instagram, fotos viram vídeos curtos estilizados para os Stories; no Edits, os modelos destravam novos efeitos. Para anunciantes, a Meta diz que o Image 2 vai gerar imagens no Advantage+ e o Video 2 vai gerar vídeo no Ads Creative Studio. Ou seja: a mesma empresa que vende o espaço do anúncio passa a vender — ou embutir — a produção da peça.",
+      "O número que chamou atenção fora da Meta veio do ranking Arena, plataforma em que pessoas comparam resultados lado a lado e votam no preferido. Em 16 de dezembro, o Muse Video 2 ficou em primeiro nas três categorias de vídeo: texto para vídeo, com 1.595 pontos contra 1.539 do Gemini Omni 1.2 Flash, do Google; imagem para vídeo, com 1.580 contra 1.508; e edição de vídeo, com 1.451, 27 pontos à frente do Wan 3.0, da Alibaba, segundo a VentureBeat. A geração anterior do Muse Video, mostrada em prévia em julho, está apenas em 12º na categoria de texto para vídeo. Já o Muse Image 2 é mais modesto: sétimo lugar em texto para imagem, com 1.368 pontos, atrás do GPT-Image-2.5 Sunburst, da OpenAI, com 1.428, e um lugar à frente do Nano Banana 3, do Google.",
+      "Ranking de preferência, porém, não é certificado de fidelidade. A VentureBeat faz o alerta certo com um exemplo da própria Meta: trocar o casaco de uma mulher numa rua chuvosa mantendo gesto, câmera e trilha é impressionante, mas, para uma loja, o que importa é se o casaco do vídeo é exatamente o casaco que o cliente vai receber pelo correio — corte, botões e caimento incluídos. Um clipe bonito com o produto errado continua sendo um clipe inútil, ou pior, um problema de devolução.",
+      "Na API para desenvolvedores, a conta é simples de fazer e fácil de subestimar. O vídeo custa US$ 0,08 por segundo gerado em 720p: um clipe de 10 segundos sai por US$ 0,80 e um de 30 segundos, por US$ 2,40. A imagem custa US$ 0,01: mil imagens, US$ 10. O detalhe está na revisão: o vídeo que você envia de volta para editar ou estender também é cobrado a US$ 0,08 por segundo. A VentureBeat montou o cenário de uma loja com 100 produtos: dez imagens preliminares por item custam US$ 10; cinco clipes de 10 segundos por produto somam US$ 400; uma única rodada de revisão em todos os 500 clipes adiciona US$ 800. Total: US$ 1.210 antes de direção de arte, revisão humana e veiculação. Continua barato para 500 vídeos aproveitáveis — mas o preço do comercial não é US$ 2,40, é o preço de todas as tentativas até o comercial ficar bom.",
+      "Na comparação direta, o Google ainda é um pouco mais barato por segundo: cerca de US$ 0,07 no Gemini Omni 1.2 Flash em 720p, segundo a VentureBeat, mas com teto de 15 segundos por geração e cobrança extra para ampliar a resolução. A vantagem da Meta é gerar o dobro de duração de uma vez e aceitar gravações de referência para guiar a atuação. Na imagem, a vantagem é o preço: US$ 0,01 por imagem contra US$ 0,0336 do Nano Banana 3 em saída padrão de 1K, embora o Google entregue imagens bem maiores e a Meta pare em cerca de 4,6 megapixels.",
+      "Há limites que o anúncio festivo não destaca. Pela API, os clipes vão de 4 a 30 segundos em seis formatos, do vertical 9:16 ao ultrawide 21:9, aceitando até 20 imagens, cinco vídeos e cinco amostras de áudio como referência. O Muse Video 2 não entra na opção de retenção zero de dados — a Meta guarda o material enviado e o vídeo final para o cliente recuperar o resultado —, enquanto o Image 2 pode entrar para clientes qualificados. A API de vídeo também é bloqueada para desenvolvedores em Illinois e no Texas, e nenhum dos dois modelos tem pesos para baixar e rodar nos próprios computadores. A Meta afirma não reivindicar direitos autorais sobre o que sai da API, mas usar a voz ou o rosto de uma pessoa como referência continua exigindo autorização dela. E tudo que nasce no Muse ou no Meta AI carrega o Content Seal, marca d'água invisível que ajuda os aplicativos da Meta a identificar o conteúdo como feito por IA.",
+      "A TechCrunch resumiu o outro lado com ironia: com criação tão fácil e compartilhamento direto para as redes da Meta, prepare-se para uma enxurrada de conteúdo de IA de baixa qualidade nas festas de fim de ano. É o risco real de baixar o custo de produção a quase zero: o gargalo deixa de ser fazer o vídeo e passa a ser ter algo que valha os 30 segundos de quem assiste. A Meta também não anunciou, no lançamento, preço nem limites para o usuário comum no aplicativo, nem uma lista de países — então, para o Brasil, o caminho honesto é testar o que já aparecer no seu Instagram, no Edits e no WhatsApp, sem montar orçamento em cima de promessa.",
+      "<strong>O que muda na prática</strong>",
+      "• <strong>Comece pela foto do produto, não pelo texto.</strong> A categoria em que o Muse Video 2 abriu a maior vantagem sobre o Google foi imagem para vídeo (72 pontos). Quem já tem catálogo fotografado tem a matéria-prima pronta.",
+      "• <strong>Aprove o visual ainda em imagem.</strong> A US$ 0,01 por imagem, dá para gerar dezenas de variações do quadro de abertura pelo preço de poucos segundos de vídeo. Decida personagem, cenário e produto no still; só depois anime.",
+      "• <strong>Teste curto antes de produzir longo.</strong> Um clipe de 10 segundos custa US$ 0,80 na API. Use testes curtos para validar personagem e produto, e só gere os 30 segundos quando a cena estiver aprovada.",
+      "• <strong>Some a revisão na conta.</strong> Editar ou estender cobra de novo o segundo enviado e o gerado. O custo real é o de todas as rodadas até aprovar — planeje duas ou três revisões por peça, não uma.",
+      "• <strong>Confira o produto quadro a quadro.</strong> Ranking mede preferência, não fidelidade. Compare cor, logo, texto da embalagem, botões e proporções com a foto real antes de anunciar; vídeo bonito de produto errado gera clique e devolução.",
+      "• <strong>Não suba rosto nem voz sem autorização.</strong> A Meta não reivindica o resultado da API, mas o direito de imagem de quem aparece continua sendo da pessoa. E declare o uso de IA onde a plataforma pedir: a marca Content Seal vai estar lá.",
+      "• <strong>Cuidado com produto não lançado.</strong> O vídeo não tem retenção zero de dados na API. Para material confidencial, trate o envio como você trataria qualquer fornecedor externo.",
+      "<strong>O que vigiar</strong>",
+      "• Quando os recursos aparecem de fato para contas no Brasil no Instagram, no Edits e no WhatsApp — e com quais limites gratuitos ou pagos para o usuário comum.",
+      "• Se a liderança no Arena se mantém quando o número de votos crescer, e como o Google responde em preço e duração.",
+      "• A fidelidade do produto em clipes reais de lojas: é ali que o modelo prova se serve para vender, e não só para impressionar.",
+      "• Como a Meta rotula anúncios gerados por IA no Advantage+ e no Ads Creative Studio, e o que isso muda para quem anuncia.",
+      "• A enxurrada prevista pela TechCrunch: se todo mundo pode fazer o anúncio, o diferencial volta a ser ideia, oferta e confiança — não a produção.",
+      "Fontes cruzadas nesta apuração: <a href=\"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/\" target=\"_blank\" rel=\"noopener\">Meta (anúncio oficial, 16 de dezembro de 2026)</a>, <a href=\"https://venturebeat.com/ai/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40\" target=\"_blank\" rel=\"noopener\">VentureBeat (17 de dezembro de 2026)</a> e <a href=\"https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/\" target=\"_blank\" rel=\"noopener\">TechCrunch (17 de dezembro de 2026)</a>. Texto original do Portal Era da IA — não é tradução literal de nenhuma matéria estrangeira."
+    ]},
   { id:'lyria-4-google', cat:'IA', tone:'teal', glyph:'L4', featured:true,
     title:"Você canta no chuveiro, o Google monta a banda: o Lyria 4 edita a música por pedaços — e traduz o refrão para português",
     sum:"O Google tentou encerrar essa loteria na terça-feira, 15 de dezembro, com o Lyria 4, seu novo modelo de música. A ideia central é simples de explicar e muda o fluxo inteiro: antes de gerar qualquer som, o modelo desenha o plano da canção.",
@@ -1551,7 +1640,7 @@ var ARTICLES = [
       '<strong>O que isso muda para você</strong>',
       'Agentes deixam de ser demonstração e viram ferramenta de rotina — organizar, comparar, planejar. A versão gratuita já cobre a maioria das tarefas, mas tem limite (no Gemini Tasks, 10 agendamentos). E o cuidado passa a ser outro: não é só o que a IA escreve, é o que ela faz em seu nome. Revise permissões e ações.'
     ]},
-  { id:'agentes', cat:'IA', tone:'magenta', glyph:'AG', featured:true,
+  { id:'agentes', cat:'IA', tone:'magenta', glyph:'AG',
     title:'Agentes de IA saem do chat e começam a trabalhar de verdade',
     sum:'Assistentes que planejam, executam e conferem tarefas inteiras mudam a rotina de escritórios — e criam uma nova pergunta: quem revisa o trabalho da máquina?',
     date:'8 dez 2026 · 19h40', mins:8,
@@ -2016,7 +2105,7 @@ function updateDate(){
     t('footEditionPrefix') + new Intl.DateTimeFormat(loc, {day:'numeric', month:'long', year:'numeric'}).format(now);
   document.getElementById('footRights').textContent =
     '© ' + now.getFullYear() + ' Portal Era da IA — portaleradaia.com · ' + t('rights');
-  var hero = byId['lyria-4-google'];
+  var hero = byId['muse-video-2-meta'];
   if(hero) document.getElementById('heroDate').textContent = fmtArticleDate(hero);
 }
 function setLang(lang){
