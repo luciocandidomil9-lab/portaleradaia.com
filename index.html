@@ -338,7 +338,13 @@
     .newsletter-fields input,.newsletter-fields .btn{width:100%;flex:0 0 auto}
   }
   /* ---------- espaços de anúncio (Google AdSense) ---------- */
-  .ad-slot{
+  /* Ocultos até a aprovação do AdSense: um espaço só aparece quando o
+     data-ad-slot dele estiver preenchido com o ID da unidade de anúncio.
+     Enquanto estiver vazio, nada é exibido — sem caixa "Publicidade" vazia
+     nem texto de espaço reservado durante a revisão do Google. */
+  .ad-slot{display:none}
+  .ad-slot:has(ins.adsbygoogle[data-ad-slot]:not([data-ad-slot=""])){
+    display:block;
     background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
     padding:16px 18px 18px;margin:38px auto 0;
   }
@@ -364,8 +370,9 @@
   #explicada .ad-slot{margin-top:18px}
   :root[data-theme="light"] .ad-slot{background:#FFFFFF;box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.05)}
   :root[data-theme="light"] .ad-box{background:#EAF2FB;border-color:#B9CBE0}
+  .ad-slot.ad-inarticle:has(ins.adsbygoogle[data-ad-slot]:not([data-ad-slot=""])){margin:26px auto}
   @media (max-width:600px){
-    .ad-slot{padding:14px 14px 16px}
+    .ad-slot:has(ins.adsbygoogle[data-ad-slot]:not([data-ad-slot=""])){padding:14px 14px 16px}
     .ad-leaderboard .ad-box{min-height:100px}
   }
   footer.site-foot{position:relative;z-index:4;background:#030304;border-top:1px solid var(--line);margin-top:56px}
@@ -577,8 +584,9 @@
     </section>
 
     <!-- Publicidade · banner entre Destaques e Últimas notícias.
-         Para ativar: crie a unidade de anúncio no painel do AdSense e cole o ID dela em data-ad-slot abaixo.
-         Enquanto o ID estiver vazio, o espaço reservado é exibido e nenhum anúncio é solicitado. -->
+         Oculto até a aprovação do AdSense: enquanto data-ad-slot estiver vazio,
+         o bloco inteiro fica escondido (regra .ad-slot no CSS). Para ativar,
+         cole em data-ad-slot o ID da unidade criada no painel do AdSense. -->
     <aside class="ad-slot ad-leaderboard" aria-label="Publicidade" data-ad-placement="banner-home">
       <span class="ad-label" data-i18n="adLabel">Publicidade</span>
       <div class="ad-box">
@@ -627,8 +635,9 @@
               <p data-i18n="ex3p">Rodar o modelo no próprio celular ou notebook reduz latência, funciona sem internet e mantém dados pessoais fora de servidores. O custo é um modelo menor — a arte está em saber quando o aparelho resolve e quando vale chamar a nuvem.</p>
             </article>
           </div>
-          <!-- Publicidade · lateral 300×250 (mesmo formato do bloco do .com.br).
-               Para ativar: cole em data-ad-slot o ID da unidade criada no painel do AdSense. -->
+          <!-- Publicidade · lateral 300×250. Oculto até a aprovação do AdSense
+               (data-ad-slot vazio = bloco escondido). Para ativar, cole em
+               data-ad-slot o ID da unidade criada no painel do AdSense. -->
           <aside class="ad-slot ad-rectangle" aria-label="Publicidade" data-ad-placement="lateral-300x250">
             <span class="ad-label" data-i18n="adLabel">Publicidade</span>
             <div class="ad-box">
@@ -1958,10 +1967,12 @@ ticker.innerHTML += ticker.innerHTML;
 var reader = document.getElementById('reader');
 var lastFocus = null;
 var currentArticleId = null;
-/* Publicidade · meio da matéria (300×250). Para ativar, cole entre as aspas o ID
-   da unidade de anúncio criada no painel do AdSense. Vazio = só o espaço reservado. */
+/* Publicidade · meio da matéria (300×250). Para ativar após a aprovação do
+   AdSense, cole entre as aspas o ID da unidade de anúncio criada no painel.
+   Vazio = nenhum bloco é inserido na matéria (oculto durante a revisão). */
 var AD_SLOT_INARTICLE = '';
 function inArticleAdHTML(){
+  if(!AD_SLOT_INARTICLE.trim()) return '';
   return '<aside class="ad-slot ad-inarticle" aria-label="'+t('adLabel')+'" data-ad-placement="meio-da-materia">'
     + '<span class="ad-label">'+t('adLabel')+'</span>'
     + '<div class="ad-box">'
@@ -2253,9 +2264,9 @@ function updateNewsLang(){
 <script>
 /* ================= GOOGLE ADSENSE: ATIVAÇÃO DOS ESPAÇOS =================
    Só solicita anúncio nos espaços que já têm ID de unidade (data-ad-slot
-   preenchido). Espaço sem ID continua mostrando o bloco reservado, sem
-   chamar o Google — é o estado atual, até a aprovação e a criação das
-   unidades no painel do AdSense. */
+   preenchido). Espaço sem ID fica totalmente oculto (CSS .ad-slot) e não
+   chama o Google — é o estado atual, até a aprovação do AdSense e a
+   criação das unidades no painel. */
 function initAdSlots(){
   document.querySelectorAll('.ad-box ins.adsbygoogle').forEach(function(ins){
     var slot = (ins.getAttribute('data-ad-slot') || '').trim();
