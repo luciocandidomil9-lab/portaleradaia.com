@@ -296,6 +296,12 @@
   .explain h3 span{font-family:"Courier New",Courier,monospace;color:var(--stamp);font-size:12px;letter-spacing:.16em;display:block;margin-bottom:6px;text-transform:uppercase}
   .explain p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
 
+  /* Newsletter oculta até ligar o Buttondown: o bloco leva o atributo
+     hidden no HTML e esta regra garante que ele não apareça (o display:flex
+     abaixo venceria o hidden sozinho). Para reativar: ligar o formulário
+     ao Buttondown, ajustar a promessa para seg/qua/sex nos 3 idiomas e
+     remover o hidden do bloco. */
+  .newsletter[hidden]{display:none}
   .newsletter{
     margin:48px 0 0;border:1px solid var(--line);border-radius:16px;
     background:linear-gradient(120deg,var(--ink-purple),var(--foil-2) 60%,var(--ink-rust));
@@ -649,7 +655,12 @@
       </div>
     </section>
 
-    <div class="newsletter">
+    <!-- Newsletter · Resumo de IA. Oculta até ligar o Buttondown: hoje o
+         formulário só salvaria o e-mail no navegador de quem assina, sem
+         lista nem envio. Para reativar, ligue o formulário ao Buttondown,
+         ajuste a promessa para seg/qua/sex nos 3 idiomas (chaves newsTitle/
+         newsText) e remova o atributo hidden abaixo. -->
+    <div class="newsletter" hidden>
       <div class="newsletter-copy">
         <h2 data-i18n="newsTitle">Resumo de IA, toda manhã às 7h</h2>
         <p data-i18n="newsText">As cinco notícias que importam, explicadas em linguagem direta, sem hype. Deixe seu e-mail e receba a edição de amanhã.</p>
