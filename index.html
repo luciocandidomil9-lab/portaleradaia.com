@@ -337,6 +337,37 @@
     .newsletter-fields{flex-direction:column}
     .newsletter-fields input,.newsletter-fields .btn{width:100%;flex:0 0 auto}
   }
+  /* ---------- espaços de anúncio (Google AdSense) ---------- */
+  .ad-slot{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px 18px;margin:38px auto 0;
+  }
+  .ad-label{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;text-align:left;color:var(--paper)}
+  .ad-box{
+    position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:1.5px dashed rgba(154,163,186,.45);border-radius:10px;
+    background:rgba(87,199,227,.06);text-align:center;
+  }
+  .ad-placeholder{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:16px;color:var(--muted);font-size:14px;line-height:1.55;pointer-events:none;
+  }
+  .ad-box ins.adsbygoogle{position:relative;z-index:1;display:block;width:100%}
+  .ad-box.ad-live .ad-placeholder{display:none}
+  .ad-box:has(> ins.adsbygoogle[data-ad-slot]:not([data-ad-slot=""])) .ad-placeholder{display:none}
+  .ad-leaderboard{max-width:780px}
+  .ad-leaderboard .ad-box{min-height:90px}
+  .ad-rectangle{max-width:336px;width:100%}
+  .ad-rectangle .ad-box{width:min(300px,100%);min-height:250px;margin:0 auto}
+  .ad-inarticle{max-width:336px;width:100%;margin:26px auto}
+  .ad-inarticle .ad-box{width:min(300px,100%);min-height:250px;margin:0 auto}
+  #explicada .ad-slot{margin-top:18px}
+  :root[data-theme="light"] .ad-slot{background:#FFFFFF;box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.05)}
+  :root[data-theme="light"] .ad-box{background:#EAF2FB;border-color:#B9CBE0}
+  @media (max-width:600px){
+    .ad-slot{padding:14px 14px 16px}
+    .ad-leaderboard .ad-box{min-height:100px}
+  }
   footer.site-foot{position:relative;z-index:4;background:#030304;border-top:1px solid var(--line);margin-top:56px}
   .foot-inner{max-width:1180px;margin:0 auto;padding:30px 18px 10px;display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between}
   .foot-inner p{margin:0;font-size:13px;color:var(--muted);line-height:1.7;max-width:60ch}
@@ -545,6 +576,17 @@
       <div class="grid" id="gridDestaques"></div>
     </section>
 
+    <!-- Publicidade · banner entre Destaques e Últimas notícias.
+         Para ativar: crie a unidade de anúncio no painel do AdSense e cole o ID dela em data-ad-slot abaixo.
+         Enquanto o ID estiver vazio, o espaço reservado é exibido e nenhum anúncio é solicitado. -->
+    <aside class="ad-slot ad-leaderboard" aria-label="Publicidade" data-ad-placement="banner-home">
+      <span class="ad-label" data-i18n="adLabel">Publicidade</span>
+      <div class="ad-box">
+        <span class="ad-placeholder" data-i18n="adReservedLeaderboard">Espaço reservado para Google AdSense (728×90)</span>
+        <ins class="adsbygoogle" data-ad-client="ca-pub-7913444928701557" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </div>
+    </aside>
+
     <section class="block" id="noticias" aria-labelledby="h-noticias">
       <div class="block-head">
         <h2 id="h-noticias" data-i18n-html="headLatest"><span class="bar">/</span> Últimas notícias</h2>
@@ -585,6 +627,15 @@
               <p data-i18n="ex3p">Rodar o modelo no próprio celular ou notebook reduz latência, funciona sem internet e mantém dados pessoais fora de servidores. O custo é um modelo menor — a arte está em saber quando o aparelho resolve e quando vale chamar a nuvem.</p>
             </article>
           </div>
+          <!-- Publicidade · lateral 300×250 (mesmo formato do bloco do .com.br).
+               Para ativar: cole em data-ad-slot o ID da unidade criada no painel do AdSense. -->
+          <aside class="ad-slot ad-rectangle" aria-label="Publicidade" data-ad-placement="lateral-300x250">
+            <span class="ad-label" data-i18n="adLabel">Publicidade</span>
+            <div class="ad-box">
+              <span class="ad-placeholder" data-i18n="adReservedRectangle">Espaço reservado para Google AdSense (300×250)</span>
+              <ins class="adsbygoogle" data-ad-client="ca-pub-7913444928701557" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -674,6 +725,9 @@ pt:{
   headLatest:'<span class="bar">/</span> Últimas notícias', headLatestSub:'Filtre por editoria ou busque um tema',
   filterAll:'Todas', searchPh:'Buscar notícia… ex.: chips, saúde, robôs', searchLabel:'Buscar notícia',
   emptyMsg:'Nenhuma notícia encontrada para esse filtro. Tente outra editoria ou limpe a busca.',
+  adLabel:'Publicidade',
+  adReservedLeaderboard:'Espaço reservado para Google AdSense (728×90)',
+  adReservedRectangle:'Espaço reservado para Google AdSense (300×250)',
   headMostRead:'<span class="bar">/</span> Mais lidas', headExplained:'<span class="bar">/</span> IA explicada',
   ex1t:'<span>Conceito 01</span>O que é um agente de IA?',
   ex1p:'É um sistema que recebe um objetivo, quebra a tarefa em etapas, escolhe ferramentas — navegador, planilha, agenda — e executa cada passo conferindo o resultado antes de seguir. Diferente do chatbot, que só responde, o agente age dentro de limites definidos por você.',
@@ -710,6 +764,9 @@ en:{
   headLatest:'<span class="bar">/</span> Latest news', headLatestSub:'Filter by section or search a topic',
   filterAll:'All', searchPh:'Search news… e.g.: chips, health, robots', searchLabel:'Search news',
   emptyMsg:'No news found for this filter. Try another section or clear the search.',
+  adLabel:'Advertisement',
+  adReservedLeaderboard:'Reserved space for Google AdSense (728×90)',
+  adReservedRectangle:'Reserved space for Google AdSense (300×250)',
   headMostRead:'<span class="bar">/</span> Most read', headExplained:'<span class="bar">/</span> AI explained',
   ex1t:'<span>Concept 01</span>What is an AI agent?',
   ex1p:'It is a system that receives a goal, breaks the task into steps, picks tools — browser, spreadsheet, calendar — and executes each step while checking the result before moving on. Unlike a chatbot, which only answers, an agent acts within limits you define.',
@@ -746,6 +803,9 @@ es:{
   headLatest:'<span class="bar">/</span> Últimas noticias', headLatestSub:'Filtra por sección o busca un tema',
   filterAll:'Todas', searchPh:'Buscar noticia… ej.: chips, salud, robots', searchLabel:'Buscar noticia',
   emptyMsg:'No se encontraron noticias para ese filtro. Prueba otra sección o limpia la búsqueda.',
+  adLabel:'Publicidad',
+  adReservedLeaderboard:'Espacio reservado para Google AdSense (728×90)',
+  adReservedRectangle:'Espacio reservado para Google AdSense (300×250)',
   headMostRead:'<span class="bar">/</span> Más leídas', headExplained:'<span class="bar">/</span> IA explicada',
   ex1t:'<span>Concepto 01</span>¿Qué es un agente de IA?',
   ex1p:'Es un sistema que recibe un objetivo, divide la tarea en pasos, elige herramientas — navegador, planilla, agenda — y ejecuta cada paso verificando el resultado antes de seguir. A diferencia del chatbot, que solo responde, el agente actúa dentro de los límites que tú defines.',
@@ -1898,6 +1958,17 @@ ticker.innerHTML += ticker.innerHTML;
 var reader = document.getElementById('reader');
 var lastFocus = null;
 var currentArticleId = null;
+/* Publicidade · meio da matéria (300×250). Para ativar, cole entre as aspas o ID
+   da unidade de anúncio criada no painel do AdSense. Vazio = só o espaço reservado. */
+var AD_SLOT_INARTICLE = '';
+function inArticleAdHTML(){
+  return '<aside class="ad-slot ad-inarticle" aria-label="'+t('adLabel')+'" data-ad-placement="meio-da-materia">'
+    + '<span class="ad-label">'+t('adLabel')+'</span>'
+    + '<div class="ad-box">'
+    + '<span class="ad-placeholder">'+t('adReservedRectangle')+'</span>'
+    + '<ins class="adsbygoogle" data-ad-client="ca-pub-7913444928701557" data-ad-slot="'+AD_SLOT_INARTICLE+'" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+    + '</div></aside>';
+}
 function openArticle(id){
   var a = byId[id]; if(!a) return;
   var la = locArticle(a);
@@ -1906,9 +1977,14 @@ function openArticle(id){
   document.getElementById('readerCat').textContent = catLabel(a.cat) + ' · ' + t('readerCatSuffix');
   document.getElementById('readerTitle').textContent = la.title;
   document.getElementById('readerMeta').textContent = t('byline') + ' · ' + fmtArticleDate(a) + ' · ' + a.mins + ' ' + t('minRead');
+  var paragraphs = la.body.map(function(p){return '<p>'+p+'</p>';});
+  if(paragraphs.length > 1){
+    paragraphs.splice(paragraphs.length >= 3 ? 2 : 1, 0, inArticleAdHTML());
+  }
   document.getElementById('readerBody').innerHTML =
-    '<p><strong>'+la.sum+'</strong></p>' + la.body.map(function(p){return '<p>'+p+'</p>';}).join('');
+    '<p><strong>'+la.sum+'</strong></p>' + paragraphs.join('');
   reader.classList.add('open');
+  if(typeof initAdSlots === 'function') initAdSlots();
   document.getElementById('readerClose').focus();
 }
 function closeArticle(){
@@ -2175,6 +2251,23 @@ function updateNewsLang(){
 })();
 </script>
 <script>
+/* ================= GOOGLE ADSENSE: ATIVAÇÃO DOS ESPAÇOS =================
+   Só solicita anúncio nos espaços que já têm ID de unidade (data-ad-slot
+   preenchido). Espaço sem ID continua mostrando o bloco reservado, sem
+   chamar o Google — é o estado atual, até a aprovação e a criação das
+   unidades no painel do AdSense. */
+function initAdSlots(){
+  document.querySelectorAll('.ad-box ins.adsbygoogle').forEach(function(ins){
+    var slot = (ins.getAttribute('data-ad-slot') || '').trim();
+    if(!slot || ins.getAttribute('data-ad-status') || ins.dataset.adRequested) return;
+    ins.dataset.adRequested = '1';
+    if(ins.parentElement) ins.parentElement.classList.add('ad-live');
+    try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  });
+}
+initAdSlots();
+</script>
+<script>
 /* ================= LANGUAGE SWITCH (PT/EN/ES) + DYNAMIC DATE ================= */
 function renderDestaques(){
   document.getElementById('gridDestaques').innerHTML =
@@ -2213,6 +2306,7 @@ function setLang(lang){
   document.querySelector('.filters').setAttribute('aria-label', t('filtersLabel'));
   document.querySelector('nav.sections').setAttribute('aria-label', t('sectionsLabel'));
   document.querySelector('.ticker').setAttribute('aria-label', t('tickerLabel'));
+  document.querySelectorAll('.ad-slot').forEach(function(el){ el.setAttribute('aria-label', t('adLabel')); });
   document.querySelector('.foot-nav').setAttribute('aria-label', t('pagesNavLabel'));
   document.getElementById('pageKicker').textContent = t('pageKicker');
   document.getElementById('readerClose').setAttribute('aria-label', t('closeArticle'));
