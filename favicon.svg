@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Portal Era da IA">
+  <defs>
+    <linearGradient id="peia-f" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8F7BFF"/>
+      <stop offset="1" stop-color="#57C7E3"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0B0D16"/>
+  <path d="M45.5 15.9 A21 21 0 1 0 45.5 48.1" fill="none" stroke="url(#peia-f)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="51" cy="32" r="4.2" fill="#57C7E3"/>
+  <path d="M24.5 43.5 L32 22 L39.5 43.5" fill="none" stroke="url(#peia-f)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.8 36.5 H36.2" stroke="#57C7E3" stroke-width="4" stroke-linecap="round"/>
+</svg>
